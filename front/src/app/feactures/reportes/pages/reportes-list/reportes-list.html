@@ -1,0 +1,230 @@
+
+<div class="contenedor">
+
+  <!-- ENCABEZADO -->
+  <header class="encabezado-principal">
+    <div>
+      <h1>Reportes de ingresos</h1>
+      <p>Consulta y seguimiento de ingresos generados por veterinario</p>
+    </div>
+
+    <div class="icono-encabezado">
+      <mat-icon>assessment</mat-icon>
+    </div>
+  </header>
+
+  <!-- FILTROS -->
+  <section class="tarjeta-filtros">
+
+    <div class="titulo-filtros">
+      <mat-icon>filter_alt</mat-icon>
+      <div>
+        <h2>Filtrar reporte</h2>
+        <p>Seleccione el periodo que desea consultar</p>
+      </div>
+    </div>
+
+    <div class="campos-filtros">
+
+      <!-- FECHA INICIO -->
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha inicio</mat-label>
+        <input
+          matInput
+          type="date"
+          [(ngModel)]="fechaInicio">
+        <mat-icon matSuffix>calendar_today</mat-icon>
+      </mat-form-field>
+
+      <!-- FECHA FINAL -->
+      <mat-form-field appearance="outline">
+        <mat-label>Fecha final</mat-label>
+        <input
+          matInput
+          type="date"
+          [(ngModel)]="fechaFinal">
+        <mat-icon matSuffix>event</mat-icon>
+      </mat-form-field>
+
+      <!-- BOTÓN VER -->
+      <button
+        mat-flat-button
+        class="btn-consultar"
+        [disabled]="cargando"
+        (click)="verReporte()">
+
+        <mat-icon>search</mat-icon>
+        {{ cargando ? 'Consultando...' : 'Ver reporte' }}
+
+      </button>
+
+    </div>
+
+    <!-- ERROR -->
+    <div class="mensaje-error" *ngIf="mensajeError">
+      <mat-icon>error_outline</mat-icon>
+      {{ mensajeError }}
+    </div>
+
+  </section>
+
+  <!-- RESUMEN -->
+  <section class="resumen-grid" *ngIf="reportes.length > 0">
+
+    <div class="tarjeta-resumen">
+      <div class="resumen-icono verde">
+        <mat-icon>medical_services</mat-icon>
+      </div>
+
+      <div>
+        <span>Total consultas</span>
+        <h2>{{ totalConsultas }}</h2>
+      </div>
+    </div>
+
+    <div class="tarjeta-resumen">
+      <div class="resumen-icono azul">
+        <mat-icon>payments</mat-icon>
+      </div>
+
+      <div>
+        <span>Ingresos tratamientos</span>
+        <h2>{{ totalTratamientos | currency:'BOB':'Bs. ':'1.2-2' }}</h2>
+      </div>
+    </div>
+
+    <div class="tarjeta-resumen">
+      <div class="resumen-icono oscuro">
+        <mat-icon>account_balance_wallet</mat-icon>
+      </div>
+
+      <div>
+        <span>Ingresos totales</span>
+        <h2>{{ totalIngresos | currency:'BOB':'Bs. ':'1.2-2' }}</h2>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- TABLA DE REPORTES -->
+  <section class="tarjeta-tabla">
+
+    <div class="titulo-tabla">
+
+      <div class="titulo-tabla-info">
+        <div class="numero-seccion">01</div>
+
+        <div>
+          <h2>Detalle de ingresos por veterinario</h2>
+          <p>Resultados correspondientes al periodo seleccionado</p>
+        </div>
+      </div>
+
+      <span class="contador" *ngIf="reportes.length > 0">
+        {{ reportes.length }} veterinarios
+      </span>
+
+    </div>
+
+    <!-- CARGANDO -->
+    <div class="estado-cargando" *ngIf="cargando">
+      <mat-spinner diameter="35"></mat-spinner>
+      <p>Generando reporte...</p>
+    </div>
+
+    <!-- TABLA -->
+    <div class="tabla-contenedor" *ngIf="!cargando && reportes.length > 0">
+
+      <table mat-table [dataSource]="reportes">
+
+        <!-- ID -->
+        <ng-container matColumnDef="veterinarioId">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let item">
+            <span class="numero-id">
+              {{ item.veterinarioId }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- VETERINARIO -->
+        <ng-container matColumnDef="veterinarioNombre">
+          <th mat-header-cell *matHeaderCellDef>Veterinario</th>
+          <td mat-cell *matCellDef="let item">
+            <div class="dato-veterinario">
+              <div class="avatar-veterinario">
+                <mat-icon>person</mat-icon>
+              </div>
+              <strong>{{ item.veterinarioNombre }}</strong>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- CANTIDAD CONSULTAS -->
+        <ng-container matColumnDef="cantidadConsultas">
+          <th mat-header-cell *matHeaderCellDef>Consultas</th>
+          <td mat-cell *matCellDef="let item">
+            <span class="cantidad">
+              {{ item.cantidadConsultas }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- INGRESOS CONSULTAS -->
+        <ng-container matColumnDef="ingresosConsultas">
+          <th mat-header-cell *matHeaderCellDef>Ingresos consultas</th>
+          <td mat-cell *matCellDef="let item">
+            {{ item.ingresosConsultas | currency:'BOB':'Bs. ':'1.2-2' }}
+          </td>
+        </ng-container>
+
+        <!-- INGRESOS TRATAMIENTOS -->
+        <ng-container matColumnDef="ingresosTratamientos">
+          <th mat-header-cell *matHeaderCellDef>Ingresos tratamientos</th>
+          <td mat-cell *matCellDef="let item">
+            {{ item.ingresosTratamientos | currency:'BOB':'Bs. ':'1.2-2' }}
+          </td>
+        </ng-container>
+
+        <!-- TOTAL -->
+        <ng-container matColumnDef="ingresosTotal">
+          <th mat-header-cell *matHeaderCellDef>Total ingresos</th>
+          <td mat-cell *matCellDef="let item">
+            <span class="ingreso-total">
+              {{ item.ingresosTotal | currency:'BOB':'Bs. ':'1.2-2' }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- PROMEDIO -->
+        <ng-container matColumnDef="promedioConsulta">
+          <th mat-header-cell *matHeaderCellDef>Promedio consulta</th>
+          <td mat-cell *matCellDef="let item">
+            {{ item.promedioConsulta | currency:'BOB':'Bs. ':'1.2-2' }}
+          </td>
+        </ng-container>
+
+        <!-- FILAS -->
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+
+      </table>
+
+    </div>
+
+    <!-- SIN RESULTADOS -->
+    <div
+      class="sin-datos"
+      *ngIf="!cargando && reportes.length === 0 && !mensajeError">
+
+      <mat-icon>description</mat-icon>
+      <h3>No hay reportes disponibles</h3>
+      <p>Seleccione una fecha de inicio y una fecha final para consultar los ingresos.</p>
+
+    </div>
+
+  </section>
+
+</div>
+

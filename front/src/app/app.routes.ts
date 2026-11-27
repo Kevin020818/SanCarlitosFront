@@ -188,6 +188,20 @@ export const routes: Routes = [
         }
       }
 
+       {
+        path: 'administracion',
+
+        loadComponent: () => import(
+          './core/pages/administracion/administracion'
+        ).then(m => m.),
+
+        canActivate: [roleGuard],
+
+        data: {
+          roles: ['Administrador']
+        }
+      }
+
     ]
   },
 

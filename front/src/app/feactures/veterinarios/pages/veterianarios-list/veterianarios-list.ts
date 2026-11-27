@@ -68,9 +68,9 @@ export class VeterinariosList implements OnInit {
   const consulta = {
   pageNumber: this.paginaActual + 1,
   pageSize: this.tamanioPagina,
-  nombreUsuario: this.filtro || undefined,
-  correo: this.filtro || undefined,
-  rol: this.filtro || undefined
+  nombre: this.filtro || undefined,
+  apellido: this.filtro || undefined,
+  especialidad: this.filtro || undefined
 };
 
   this.veterinarioServices.listarPaginado(consulta).subscribe({
@@ -83,6 +83,7 @@ export class VeterinariosList implements OnInit {
     error: () => this.mensaje('Error al cargar los veterinarios')
   });
 }
+
 
 buscar(event: Event): void {
 

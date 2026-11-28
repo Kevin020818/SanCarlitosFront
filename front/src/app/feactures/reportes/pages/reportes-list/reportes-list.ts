@@ -11,10 +11,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
-import { Mascota } from '../../models/mascota';
-import { MascotaService } from '../../services/mascota.service';
-import { MascotaForm } from '../../components/mascota-form/mascota-form';
-import { ConfirmarDialog } from '../../components/confirmar-dialog/confirmar-dialog';
+
 import { ReportesServices } from '../../service/reportes-service';
 import { Reporte } from '../../models/reporte';
 

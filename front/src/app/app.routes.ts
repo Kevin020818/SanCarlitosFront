@@ -137,6 +137,20 @@ export const routes: Routes = [
         }
       },
 
+      {
+        path: 'reportes',
+
+        loadComponent: () => import(
+          './feactures/reportes/pages/reportes-list/reportes-list'
+        ).then(m => m.ReportesList),
+
+        canActivate: [roleGuard],
+
+        data: {
+          roles: ['Administrador']
+        }
+      },
+
       // ======================================
       // NUEVA CONSULTA: SOLO ADMINISTRADOR
       // ======================================
@@ -186,14 +200,14 @@ export const routes: Routes = [
         data: {
           roles: ['Administrador']
         }
-      }
+      },
 
        {
         path: 'administracion',
 
         loadComponent: () => import(
           './core/pages/administracion/administracion'
-        ).then(m => m.),
+        ).then(m => m.Administracion),
 
         canActivate: [roleGuard],
 

@@ -1,0 +1,44 @@
+# --- Archivos compilados y de salida ---
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# --- Dependencias de Node ---
+/node_modules
+
+# --- Caché de Angular y herramientas ---
+/.angular/cache
+.sass-cache/
+connect.lock
+coverage
+libpeerconnection.log
+testem.log
+typings
+
+# --- Archivos de IDEs y editores ---
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Mantener configuraciones compartidas de VS Code e ignorar el resto
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# --- Archivos de sistema y logs ---
+.DS_Store
+Thumbs.db
+npm-debug.log
+yarn-error.log
+
+# --- Variables de entorno locales ---
+.env
+.env.local

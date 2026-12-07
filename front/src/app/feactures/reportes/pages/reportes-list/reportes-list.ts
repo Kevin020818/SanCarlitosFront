@@ -1,57 +1,41 @@
-
-import { Component, inject } from '@angular/core';
-import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
+import { Component } from '@angular/core';
+import { Reporte } from '../../models/reporte';
+import { ReporteService } from '../../service/reportes-service';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
-
+import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-export interface Reporte {
-  veterinarioId: number;
-  veterinarioNombre: string;
-  cantidadConsultas: number;
-  ingresosConsultas: number;
-  ingresosTratamientos: number;
-  ingresosTotal: number;
-  promedioConsulta: number;
-}
 
 @Component({
   selector: 'app-reporte',
-  standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    CurrencyPipe,
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule,
-    MatTableModule,
-    MatProgressSpinnerModule
-  ],
-  templateUrl: './reportes-list.html',
-  styleUrl: './reportes-list.css'
+  templateUrl: './reporte.component.html',
+  styleUrls: ['./reporte.component.css']
 })
+
+imports: [
+  FormsModule,
+  MatCardModule,
+  MatFormFieldModule,
+  MatInputModule,
+  MatButtonModule,
+  MatIconModule,
+  MatTableModule
+]
 export class ReporteComponent {
 
-  private http = inject(HttpClient);
-
-  // Cambiar por la URL real de tu backend
-  private apiUrl = 'https://localhost:7000/api/Reporte';
-
   fechaInicio: string = '';
-  fechaFinal: string = '';
+  fechaFin: string = '';
 
   reportes: Reporte[] = [];
 
-  columnas: string[] = [
-    'veterinarioId',
+  cargando = false;
+  consultado = false;
+
+  displayedColumns: string[] = [
     'veterinarioNombre',
     'cantidadConsultas',
     'ingresosConsultas',
@@ -60,66 +44,53 @@ export class ReporteComponent {
     'promedioConsulta'
   ];
 
-  cargando = false;
-  mensajeError = '';
+  constructor(private reporteService: ReporteService) {}
 
-  verReporte(): void {
+  filtrarReporte(): void {
 
-    this.mensajeError = '';
-
-    // Validar fechas
-    if (!this.fechaInicio || !this.fechaFinal) {
-      this.mensajeError = 'Debe seleccionar una fecha de inicio y una fecha final.';
+    if (!this.fechaInicio || !this.fechaFin) {
       return;
     }
 
-    if (this.fechaInicio > this.fechaFinal) {
-      this.mensajeError = 'La fecha inicial no puede ser mayor que la fecha final.';
+    if (this.fechaInicio > this.fechaFin) {
       return;
     }
 
     this.cargando = true;
-    this.reportes = [];
+    this.consultado = true;
 
-    this.http.get<Reporte[]>(this.apiUrl, {
-      params: {
-        fechaInicio: this.fechaInicio,
-        fechaFinal: this.fechaFinal
-      }
-    }).subscribe({
-
-      next: (respuesta) => {
-        this.reportes = respuesta;
+    this.reporteService.obtenerReporte(
+      this.fechaInicio,
+      this.fechaFin
+    ).subscribe({
+      next: (data) => {
+        this.reportes = data;
         this.cargando = false;
       },
-
       error: (error) => {
-        console.error('Error al obtener el reporte:', error);
-
-        this.mensajeError = 'No se pudo obtener el reporte. Verifique la conexión con el servidor.';
+        console.error('Error al obtener reporte:', error);
         this.cargando = false;
+        this.reportes = [];
       }
-
     });
   }
 
   get totalConsultas(): number {
     return this.reportes.reduce(
-      (total, item) => total + item.cantidadConsultas, 0
+      (total, r) => total + r.cantidadConsultas, 0
     );
   }
 
   get totalIngresos(): number {
     return this.reportes.reduce(
-      (total, item) => total + item.ingresosTotal, 0
+      (total, r) => total + r.ingresosTotal, 0
     );
   }
 
   get totalTratamientos(): number {
     return this.reportes.reduce(
-      (total, item) => total + item.ingresosTratamientos, 0
+      (total, r) => total + r.ingresosTratamientos, 0
     );
   }
 
 }
-

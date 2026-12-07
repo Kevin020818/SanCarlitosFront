@@ -1,336 +1,214 @@
-/* =========================================
-   CONFIGURACIÓN GENERAL
-========================================= */
 
-:host {
-  display: block;
-  min-height: 100%;
-  background: #edf3fc;
-  color: #102f53;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
+/* CONTENEDOR PRINCIPAL */
 .page-container {
-  position: relative;
-  max-width: 1500px;
   min-height: 100vh;
-  margin: 0 auto;
-  padding: 22px 36px 30px;
-  background: #edf3fc;
+  background: #f1f1f3;
+  padding: 25px 35px;
+  font-family: 'Roboto', sans-serif;
+  color: #333;
 }
 
-/* =========================================
-   BARRA SUPERIOR SAN CARLITOS
-========================================= */
-
+/* BARRA SUPERIOR */
 .brand-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 16px;
-  margin-bottom: 22px;
-  background: white;
-  border: 1px solid #d3e1f3;
+  background: linear-gradient(90deg, #76218f, #a51cbd);
+  padding: 15px 25px;
   border-radius: 12px;
-  box-shadow: 0 3px 10px rgba(9, 47, 85, .06);
+  color: white;
+  box-shadow: 0 4px 12px rgba(118, 33, 143, 0.2);
 }
 
 .brand-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 15px;
 }
 
-.brand-logo {
-  width: 42px;
-  height: 42px;
+.brand-logo,
+.brand-medical-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  background: linear-gradient(145deg, #0876c9, #00345f);
-  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
 }
 
-.brand-logo mat-icon {
-  font-size: 27px;
-  width: 27px;
-  height: 27px;
+.brand-logo mat-icon,
+.brand-medical-icon mat-icon {
+  color: white;
+  font-size: 25px;
 }
 
 .brand-name h2 {
   margin: 0;
-  color: #092e55;
-  font-size: 17px;
-  font-weight: 800;
+  font-size: 21px;
+  font-weight: 700;
 }
 
 .brand-name span {
-  display: block;
-  margin-top: 3px;
-  color: #7188a5;
-  font-size: 10px;
+  font-size: 12px;
+  opacity: 0.85;
 }
 
 .brand-divider {
   width: 1px;
-  height: 35px;
-  background: #dce7f4;
-  margin: 0 5px;
+  height: 38px;
+  background: rgba(255,255,255,0.35);
+  margin: 0 10px;
 }
 
-.brand-medical-icon {
-  display: flex;
-  align-items: center;
-  color: #0873c5;
-}
-
-.brand-user {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #31577e;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* =========================================
-   ENCABEZADO PRINCIPAL
-========================================= */
-
+/* ENCABEZADO */
 .page-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
+  margin: 30px 0 25px;
 }
 
 .header-info {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 15px;
 }
 
 .header-icon {
-  width: 46px;
-  height: 46px;
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  background: #f0dff5;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, #0876c9, #00345f);
-  color: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 48, 91, .22);
+}
+
+.header-icon mat-icon {
+  color: #9419b1;
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
 }
 
 .header-info h1 {
   margin: 0;
-  font-size: 23px;
-  font-weight: 800;
-  color: #092e55;
+  font-size: 26px;
+  color: #76218f;
+  font-weight: 700;
 }
 
 .header-info p {
-  margin: 4px 0 0;
-  font-size: 12px;
-  color: #647e9e;
+  margin: 5px 0 0;
+  color: #777;
+  font-size: 13px;
 }
 
 /* BOTÓN NUEVA CONSULTA */
-
 .new-button {
-  min-height: 40px;
-  padding: 0 17px !important;
-  border-radius: 9px !important;
-  background: linear-gradient(110deg, #0875c5, #06345e) !important;
+  background: #a51cbd !important;
   color: white !important;
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: 0 3px 9px rgba(4, 49, 88, .18) !important;
+  border-radius: 8px;
+  padding: 10px 20px;
+  box-shadow: 0 3px 8px rgba(165,28,189,0.25);
+  transition: 0.3s;
 }
 
 .new-button:hover {
-  background: #062c50 !important;
+  background: #76218f !important;
+  transform: translateY(-2px);
 }
 
-.new-button mat-icon {
-  margin-right: 5px;
-}
-
-/* =========================================
-   PANEL DE BÚSQUEDA
-========================================= */
-
-.search-panel {
-  margin-bottom: 20px;
-  padding: 17px;
-  background: white;
-  border: 1px solid #d3e1f3;
+/* PANEL DE BÚSQUEDA */
+.search-panel,
+.table-panel {
+  background: #fff;
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(9, 47, 85, .06);
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+  border: 1px solid #e8e3eb;
 }
 
 .search-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 13px;
+  margin-bottom: 18px;
 }
 
 .search-heading > div {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #092e55;
-  font-size: 13px;
-  font-weight: 800;
+  gap: 10px;
+  color: #76218f;
+  font-weight: 700;
 }
 
 .search-heading mat-icon {
-  color: #0875c5;
+  color: #a51cbd;
 }
 
 .search-description {
-  color: #7890aa;
-  font-size: 11px;
+  color: #999;
+  font-size: 12px;
 }
 
 .buscador {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  gap: 12px;
-  align-items: center;
+  width: 100%;
 }
 
 .buscador mat-form-field {
   width: 100%;
 }
 
-.buscador button {
-  min-height: 45px;
-  padding: 0 22px;
-  margin-bottom: 22px;
-  border-radius: 8px !important;
-  background: linear-gradient(110deg, #087bcf, #07518a) !important;
-  color: white !important;
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: 0 3px 8px rgba(7, 81, 138, .15);
-}
-
-.buscador button:hover {
-  background: #06345e !important;
-}
-
-/* CAMPOS ANGULAR MATERIAL */
-
-::ng-deep .mat-mdc-form-field {
-  --mdc-outlined-text-field-outline-color: #a9c4e9;
-  --mdc-outlined-text-field-hover-outline-color: #0874c5;
-  --mdc-outlined-text-field-focus-outline-color: #0874c5;
-  --mdc-outlined-text-field-label-text-color: #31577e;
-  --mdc-outlined-text-field-focus-label-text-color: #075da5;
-  --mdc-outlined-text-field-input-text-color: #12365c;
-}
-
-::ng-deep .mat-mdc-form-field-subscript-wrapper {
-  font-size: 11px;
-}
-
-::ng-deep .mat-mdc-form-field-infix {
-  min-height: 40px;
-}
-
-::ng-deep .mat-mdc-input-element {
-  font-size: 12px !important;
-}
-
-::ng-deep .mat-mdc-form-field-icon-prefix {
-  color: #07518a;
-  padding-right: 9px;
-}
-
-/* =========================================
-   PANEL DE REGISTRO DE CONSULTAS
-========================================= */
-
-.table-panel {
-  margin-bottom: 20px;
-  background: white;
-  border: 1px solid #d3e1f3;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(9, 47, 85, .08);
-}
-
-/* ENCABEZADO DE LA TABLA */
-
+/* ENCABEZADO TABLA */
 .table-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 72px;
-  padding: 14px 17px;
-  background: linear-gradient(110deg, #062e55, #07518a);
-  color: white;
+  margin-bottom: 20px;
 }
 
 .table-heading > div:first-child {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 15px;
 }
 
 .section-number {
-  width: 29px;
-  height: 29px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(145deg, #18a0f4, #0870c5);
+  background: #f0dff5;
+  color: #9419b1;
+  padding: 10px;
   border-radius: 8px;
-  color: white;
-  font-size: 12px;
-  font-weight: 800;
+  font-weight: bold;
+  font-size: 14px;
 }
 
 .table-heading h2 {
   margin: 0;
-  color: white;
-  font-size: 15px;
-  font-weight: 800;
+  color: #76218f;
+  font-size: 19px;
+  font-weight: 700;
 }
 
 .table-heading p {
-  margin: 4px 0 0;
-  color: #d6eaff;
-  font-size: 10px;
+  margin: 5px 0 0;
+  color: #999;
+  font-size: 12px;
 }
 
 .table-icon {
+  background: #f0dff5;
+  color: #9419b1;
+  padding: 10px;
+  border-radius: 9px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 35px;
-  height: 35px;
-  background: rgba(255,255,255,.15);
-  border-radius: 8px;
-  color: white;
 }
 
-/* CONTENEDOR DE TABLA */
-
+/* TABLA */
 .table-container {
   width: 100%;
   overflow-x: auto;
 }
-
-/* TABLA ANGULAR MATERIAL */
 
 table {
   width: 100%;
@@ -338,78 +216,56 @@ table {
   border-collapse: collapse;
 }
 
-/* ENCABEZADOS */
-
-::ng-deep .mat-mdc-header-row {
-  height: 52px;
-  background: #e5f0ff !important;
+.mat-mdc-header-row {
+  background: #76218f;
 }
 
-::ng-deep .mat-mdc-header-cell {
-  padding: 12px 14px;
-  background: #e5f0ff !important;
-  color: #07518a !important;
-  font-size: 11px;
-  font-weight: 800;
-  white-space: nowrap;
-  border-bottom: 1px solid #cbdcf0 !important;
-}
-
-/* FILAS */
-
-::ng-deep .mat-mdc-row {
-  min-height: 58px;
-  background: white;
-  transition: background .2s ease;
-}
-
-::ng-deep .mat-mdc-row:hover {
-  background: #edf5ff;
-}
-
-::ng-deep .mat-mdc-cell {
-  padding: 12px 14px;
-  color: #31577e;
+.mat-mdc-header-cell {
+  color: white !important;
   font-size: 12px;
-  border-bottom: 1px solid #e0eaf6;
+  font-weight: 600;
+  padding: 16px 12px;
+  white-space: nowrap;
 }
 
-::ng-deep .mat-mdc-row:last-child .mat-mdc-cell {
-  border-bottom: none;
+.mat-mdc-cell {
+  color: #555;
+  font-size: 13px;
+  padding: 14px 12px;
+  border-bottom: 1px solid #eee;
 }
 
-/* ID */
+.mat-mdc-row:nth-child(even) {
+  background: #faf7fc;
+}
 
+.mat-mdc-row:hover {
+  background: #f2e6f7;
+  transition: 0.2s;
+}
+
+/* IDENTIFICADOR */
 .id-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 29px;
-  padding: 5px 8px;
-  background: #e0efff;
+  background: #f0dff5;
+  color: #76218f;
+  padding: 5px 10px;
   border-radius: 6px;
-  color: #07518a;
-  font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* MASCOTA */
-
 .patient-cell {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #17436e;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .patient-cell mat-icon {
-  color: #0875c5;
-  font-size: 19px;
+  color: #a51cbd;
 }
 
 /* FECHA */
-
 .date-cell {
   display: flex;
   align-items: center;
@@ -418,218 +274,132 @@ table {
 }
 
 .date-cell mat-icon {
-  color: #0875c5;
-  font-size: 18px;
+  color: #a51cbd;
+  font-size: 17px;
 }
 
 /* DIAGNÓSTICO */
-
 .diagnosis-badge {
   display: inline-block;
-  padding: 5px 9px;
-  background: #e5f0ff;
-  border-radius: 6px;
-  color: #07518a;
+  background: #f0dff5;
+  color: #76218f;
+  border-radius: 20px;
+  padding: 6px 12px;
   font-size: 11px;
+  font-weight: 600;
 }
 
 /* COSTO */
-
 .cost-value {
-  color: #07518a;
-  font-size: 12px;
-  font-weight: 800;
-  white-space: nowrap;
+  color: #76218f;
+  font-weight: 700;
 }
 
-/* ACCIONES */
-
+/* BOTONES DE ACCIONES */
 .detail-button {
-  color: #07518a !important;
+  color: #a51cbd !important;
+  background: #f7eafa;
+  margin-right: 5px;
+}
+
+.delete-button {
+  color: #e05268 !important;
+  background: #fff0f1;
 }
 
 .detail-button:hover {
-  background: #e0efff !important;
+  background: #ecd6f3;
+}
+
+.delete-button:hover {
+  background: #ffe0e3;
 }
 
 /* SIN RESULTADOS */
-
 .empty-message {
-  padding: 25px !important;
   text-align: center;
-  color: #7890aa !important;
-  font-size: 13px;
+  padding: 30px;
+  color: #999;
 }
 
 .empty-message mat-icon {
-  display: inline-flex;
+  color: #a51cbd;
   vertical-align: middle;
-  margin-right: 7px;
-  color: #0875c5;
+  margin-right: 8px;
 }
 
-/* =========================================
-   PAGINACIÓN
-========================================= */
-
+/* PAGINACIÓN */
 mat-paginator {
   background: white;
-  color: #31577e;
-  border-top: 1px solid #e0eaf6;
+  border-top: 1px solid #eee;
+  color: #76218f;
 }
 
-::ng-deep .mat-mdc-paginator-container {
-  min-height: 60px;
-  padding: 0 16px;
-}
-
-::ng-deep .mat-mdc-paginator {
-  font-size: 12px;
-}
-
-::ng-deep .mat-mdc-paginator-icon {
-  fill: #07518a;
-}
-
-/* =========================================
-   PIE DE PÁGINA
-========================================= */
-
+/* PIE DE PÁGINA */
 .brand-footer {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 9px;
-  margin-top: 22px;
-  padding: 15px;
-  border-top: 1px solid #d5e2f1;
-  color: #527294;
-  font-size: 11px;
+  gap: 10px;
+  padding: 20px;
+  color: #76218f;
+  font-size: 13px;
 }
 
 .footer-paw {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  background: #dcecff;
-  border-radius: 8px;
-  color: #07518a;
+}
+
+.footer-paw mat-icon {
+  color: #a51cbd;
 }
 
 .footer-message {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-weight: 700;
+  gap: 7px;
 }
 
 .footer-message mat-icon {
-  color: #e36b83;
-  font-size: 17px;
+  color: #a51cbd;
 }
 
-/* =========================================
-   RESPONSIVE TABLETS
-========================================= */
-
-@media (max-width: 950px) {
-
+/* RESPONSIVE */
+@media (max-width: 768px) {
   .page-container {
-    padding: 20px 18px 30px;
-  }
-
-  .buscador {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .buscador button {
-    margin-bottom: 22px;
-  }
-
-  .table-container table {
-    min-width: 950px;
-  }
-}
-
-/* =========================================
-   RESPONSIVE CELULARES
-========================================= */
-
-@media (max-width: 600px) {
-
-  .page-container {
-    padding: 14px 10px 25px;
-  }
-
-  .brand-bar {
-    padding: 10px;
-  }
-
-  .brand-name h2 {
-    font-size: 14px;
-  }
-
-  .brand-user {
-    font-size: 10px;
-  }
-
-  .brand-divider,
-  .brand-medical-icon {
-    display: none;
+    padding: 15px;
   }
 
   .page-header {
-    align-items: flex-start;
     flex-direction: column;
-  }
-
-  .header-info h1 {
-    font-size: 19px;
-  }
-
-  .header-info p {
-    font-size: 11px;
+    align-items: flex-start;
+    gap: 18px;
   }
 
   .new-button {
     width: 100%;
   }
 
-  .search-panel {
-    padding: 12px;
-  }
-
   .search-heading {
-    align-items: flex-start;
     flex-direction: column;
-    gap: 5px;
+    align-items: flex-start;
+    gap: 10px;
   }
 
-  .buscador {
-    grid-template-columns: 1fr;
-    gap: 5px;
+  .table-panel {
+    padding: 15px;
   }
 
-  .buscador button {
-    width: 100%;
-    margin-bottom: 0;
+  .table-container {
+    overflow-x: auto;
   }
 
-  .table-heading {
-    padding: 12px;
-  }
-
-  .table-heading h2 {
-    font-size: 13px;
-  }
-
-  .table-container table {
+  table {
     min-width: 950px;
   }
 
-  .brand-footer {
-    padding: 12px 5px;
+  .header-info h1 {
+    font-size: 21px;
   }
 }

@@ -1,183 +1,153 @@
-:host {
-  display: block;
-  min-height: 100%;
-  background: #edf3fc;
-  color: #102f53;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
 
 /* CONTENEDOR PRINCIPAL */
 .contenedor {
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 22px 36px 40px;
+  min-height: 100vh;
+  padding: 25px 35px;
+  background: #f1f1f3;
+  font-family: 'Roboto', sans-serif;
+  color: #333;
+  box-sizing: border-box;
 }
 
-/* ENCABEZADO CON IMAGEN */
+/* ENCABEZADO PRINCIPAL */
 .encabezado-principal {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  min-height: unset;
-  aspect-ratio: 5.33 / 1;
-  padding: 25px 35px;
-  margin-bottom: 20px;
-
-  background-image: url('/encabezado.png');
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  border-radius: 13px;
-  overflow: hidden;
-}
-
-.encabezado-info {
-  max-width: 550px;
+  padding: 25px 28px;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #76218f, #a51cbd);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(118, 33, 143, 0.2);
 }
 
 .encabezado-info h1 {
-  margin: 0 0 8px;
-  font-size: 38px;
-  font-weight: 800;
-  color: #073b70;
+  color: white;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0;
 }
 
 .encabezado-info p {
-  margin: 0;
-  color: #075397;
-  font-size: 16px;
-  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  font-size: 13px;
+  margin: 7px 0 0;
 }
 
 /* TARJETA DE BÚSQUEDA */
 .tarjeta-busqueda {
   background: white;
-  border: 1px solid #d0e0f3;
+  padding: 22px;
   border-radius: 12px;
-  padding: 10px 16px 0;
-  margin-bottom: 18px;
-  box-shadow: 0 4px 12px rgba(24, 65, 110, 0.06);
+  margin-bottom: 22px;
+  border: 1px solid #e8e3eb;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
 .titulo-busqueda {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 3px;
-  color: #073b70;
-  font-size: 13px;
+  gap: 10px;
+  color: #76218f;
+  font-size: 16px;
+  margin-bottom: 20px;
 }
 
 .titulo-busqueda mat-icon {
-  color: #0785d5;
-  font-size: 20px;
+  color: #a51cbd;
 }
 
-/* CAMPOS Y BOTÓN */
+/* CAMPOS DE BÚSQUEDA */
 .campos-busqueda {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
 }
 
 .buscador {
+  flex: 1;
   width: 100%;
-  max-width: 420px;
-  margin-bottom: -8px;
-}
-
-.buscador ::ng-deep .mat-mdc-text-field-wrapper {
-  background: white;
-  border-radius: 5px;
-}
-
-.buscador ::ng-deep .mat-mdc-form-field-icon-suffix {
-  color: #075397;
 }
 
 /* BOTÓN NUEVO PROPIETARIO */
 .btn-nuevo-propietario {
-  min-height: 48px;
-  padding: 0 24px;
-  border-radius: 9px;
-  background: linear-gradient(100deg, #0785d5, #003b70);
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: #a51cbd !important;
   color: white !important;
-  font-weight: 700;
-  font-size: 14px;
-  box-shadow: 0 3px 8px rgba(0, 65, 120, 0.16);
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(165,28,189,0.2);
+  transition: all 0.3s ease;
   white-space: nowrap;
+}
 
-  position: relative;
-  top: -8px;
+.btn-nuevo-propietario:hover {
+  background: #76218f !important;
+  transform: translateY(-2px);
 }
 
 .btn-nuevo-propietario mat-icon {
-  font-size: 21px;
-  vertical-align: middle;
+  margin-right: 5px;
 }
 
 /* TARJETA DE REGISTRO */
 .tarjeta-registro {
   background: white;
-  border: 1px solid #d0e0f3;
+  padding: 22px;
   border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(24, 65, 110, 0.07);
+  border: 1px solid #e8e3eb;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
-/* ENCABEZADO AZUL DE LA TABLA */
+/* TÍTULO DE SECCIÓN */
 .titulo-seccion {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 13px 15px;
-  min-height: 65px;
-  background: linear-gradient(100deg, #063b68, #07558e);
-  color: white;
+  gap: 15px;
+  margin-bottom: 22px;
 }
 
 .numero-seccion {
-  width: 26px;
-  height: 26px;
-  min-width: 26px;
+  min-width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 7px;
-  background: #0785d5;
-  color: white;
-  font-size: 12px;
-  font-weight: 800;
+  background: #f0dff5;
+  color: #9419b1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .titulo-seccion h2 {
-  margin: 0 0 4px;
-  color: white;
-  font-size: 14px;
-  font-weight: 800;
+  color: #76218f;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
 }
 
 .titulo-seccion p {
-  margin: 0;
-  color: #d8eaff;
-  font-size: 10px;
+  color: #999;
+  font-size: 12px;
+  margin: 5px 0 0;
 }
 
 .icono-seccion {
   margin-left: auto;
-  color: white;
-  font-size: 23px;
+  color: #a51cbd;
+  background: #f0dff5;
+  padding: 10px;
+  box-sizing: content-box;
+  border-radius: 9px;
 }
 
-/* CONTENEDOR DE TABLA */
+/* TABLA */
 .tabla-contenedor {
   width: 100%;
   overflow-x: auto;
+  border-radius: 8px;
 }
 
 table {
@@ -187,148 +157,140 @@ table {
 }
 
 /* ENCABEZADOS */
-table th {
-  background: #e5effd;
-  color: #073b70;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 13px 14px;
+.mat-mdc-header-row {
+  background: #76218f;
+}
+
+.mat-mdc-header-cell {
+  color: white !important;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 16px 12px;
   white-space: nowrap;
-  border-bottom: 1px solid #cbdcf0;
 }
 
 /* CELDAS */
-table td {
-  color: #294867;
-  font-size: 11px;
-  padding: 11px 14px;
-  border-bottom: 1px solid #dce7f3;
+.mat-mdc-cell {
+  color: #555;
+  font-size: 13px;
+  padding: 14px 12px;
+  border-bottom: 1px solid #eee;
   white-space: nowrap;
 }
 
-/* FILAS */
-table tr.mat-mdc-row {
-  background: white;
-  transition: background 0.2s ease;
+.mat-mdc-row:nth-child(even) {
+  background: #faf7fc;
 }
 
-table tr.mat-mdc-row:hover {
-  background: #f1f7ff;
-}
-
-table tr.mat-mdc-row:last-child td {
-  border-bottom: 1px solid #dce7f3;
+.mat-mdc-row:hover {
+  background: #f2e6f7;
+  transition: 0.2s;
 }
 
 /* IDENTIFICADOR */
 .numero-id {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 26px;
-  height: 27px;
-  padding: 0 7px;
+  display: inline-block;
+  background: #f0dff5;
+  color: #76218f;
+  padding: 6px 11px;
   border-radius: 6px;
-  background: #e1efff;
-  color: #075397;
   font-weight: 700;
 }
 
-/* NOMBRE DEL PROPIETARIO */
+/* DATOS DEL PROPIETARIO */
 .dato-propietario {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #073b70;
+  gap: 9px;
 }
 
 .dato-propietario mat-icon {
-  color: #0785d5;
-  font-size: 19px;
-  width: 19px;
-  height: 19px;
+  color: #a51cbd;
 }
 
 .dato-propietario strong {
-  font-weight: 700;
+  color: #76218f;
+  font-weight: 600;
 }
 
-/* ACCIONES */
-table td button {
-  width: 34px;
-  height: 34px;
-  margin-right: 4px;
+/* BOTONES DE ACCIONES */
+.mat-mdc-icon-button[color="primary"] {
+  color: #a51cbd !important;
+  background: #f7eafa;
+  margin-right: 5px;
 }
 
-table td button[color="primary"] {
-  color: #0877c9;
+.mat-mdc-icon-button[color="warn"] {
+  color: #e05268 !important;
+  background: #fff0f1;
 }
 
-table td button[color="warn"] {
-  color: #e04444;
+.mat-mdc-icon-button[color="primary"]:hover {
+  background: #ecd6f3;
 }
 
-/* SIN REGISTROS */
+.mat-mdc-icon-button[color="warn"]:hover {
+  background: #ffe0e3;
+}
+
+/* SIN DATOS */
 .sin-datos {
-  padding: 25px !important;
   text-align: center;
-  color: #71869e;
-  font-size: 13px;
+  padding: 30px !important;
+  color: #999;
+  font-size: 14px;
 }
 
 /* PAGINADOR */
 mat-paginator {
   background: white;
-  color: #294867;
-  border-top: 1px solid #dce7f3;
-  font-size: 11px;
+  color: #76218f;
+  border-top: 1px solid #eee;
+  margin-top: 5px;
 }
 
-mat-paginator ::ng-deep .mat-mdc-paginator-container {
-  min-height: 51px;
+/* CAMPOS ANGULAR MATERIAL */
+::ng-deep .mat-mdc-form-field {
+  --mdc-outlined-text-field-focus-outline-color: #a51cbd;
+  --mdc-outlined-text-field-focus-label-text-color: #a51cbd;
+  --mdc-outlined-text-field-caret-color: #a51cbd;
 }
 
 /* RESPONSIVE */
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .contenedor {
-    padding: 20px;
-  }
-
-  .tabla-contenedor {
-    overflow-x: auto;
-  }
-
-  table {
-    min-width: 950px;
-  }
-}
-
-@media (max-width: 600px) {
-  .contenedor {
-    padding: 14px;
+    padding: 15px;
   }
 
   .encabezado-principal {
-    flex-wrap: wrap;
+    padding: 20px;
   }
 
   .encabezado-info h1 {
-    font-size: 20px;
-  }
-
-  .buscador {
-    max-width: 100%;
-  }
-
-  .tarjeta-busqueda {
-    padding: 14px 12px 4px;
+    font-size: 21px;
   }
 
   .campos-busqueda {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
   }
 
   .btn-nuevo-propietario {
     width: 100%;
   }
+
+  .tarjeta-busqueda,
+  .tarjeta-registro {
+    padding: 15px;
+  }
+
+  .tabla-contenedor table {
+    min-width: 950px;
+  }
+
+  .titulo-seccion h2 {
+    font-size: 17px;
+  }
 }
+

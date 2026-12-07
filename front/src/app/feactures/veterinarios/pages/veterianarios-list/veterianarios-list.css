@@ -1,283 +1,329 @@
-:host {
-  display: block;
-  min-height: 100%;
-  background: #edf3fc;
-  color: #102f53;
-  font-family: Arial, Helvetica, sans-serif;
-}
 
-* {
+/* ================================
+   CONTENEDOR PRINCIPAL
+================================ */
+.contenedor {
+  min-height: 100vh;
+  padding: 25px 35px;
+  background: #f1f1f3;
+  font-family: 'Roboto', sans-serif;
+  color: #333;
   box-sizing: border-box;
 }
 
-/* CONTENEDOR PRINCIPAL */
-.contenedor {
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 22px 36px 40px;
-}
-
-/* ENCABEZADO CON IMAGEN */
+/* ================================
+   ENCABEZADO PRINCIPAL
+================================ */
 .encabezado-principal {
-  aspect-ratio: 5.33 / 1;
-  background-image: url('/encabezado.png');
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-  padding: 25px 35px;
-  border-radius: 13px;
-  margin-bottom: 20px;
   display: flex;
+  justify-content: space-between;
   align-items: center;
+  padding: 25px 28px;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #76218f, #a51cbd);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(118, 33, 143, 0.2);
 }
 
 .encabezado-info h1 {
-  margin: 0 0 8px;
-  font-size: 38px;
+  color: white;
+  font-size: 26px;
   font-weight: 700;
-  color: #073b70;
+  margin: 0;
 }
 
 .encabezado-info p {
-  margin: 0;
-  font-size: 16px;
-  color: #075397;
+  color: rgba(255,255,255,0.85);
+  font-size: 13px;
+  margin: 7px 0 0;
 }
 
-/* TARJETA DE BÚSQUEDA */
+/* ================================
+   TARJETA DE BÚSQUEDA
+================================ */
 .tarjeta-busqueda {
-  background: #fff;
-  border: 1px solid #d0e0f3;
+  background: white;
+  padding: 22px;
   border-radius: 12px;
-  padding: 10px 16px 0;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
+  border: 1px solid #e8e3eb;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
 .titulo-busqueda {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 3px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #174a78;
+  gap: 10px;
+  color: #76218f;
+  font-size: 16px;
+  margin-bottom: 20px;
 }
 
 .titulo-busqueda mat-icon {
-  color: #0785d5;
+  color: #a51cbd;
 }
 
+/* ================================
+   CAMPOS DE BÚSQUEDA
+================================ */
 .campos-busqueda {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
 }
 
 .buscador {
+  flex: 1;
   width: 100%;
-  max-width: 420px;
-  margin-bottom: -8px;
 }
 
-/* BOTÓN NUEVO VETERINARIO */
+/* ================================
+   BOTÓN NUEVO VETERINARIO
+================================ */
 .btn-nuevo-veterinario {
-  min-height: 48px;
-  padding: 0 24px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #0785d5, #003b70);
-  color: #fff;
-  font-weight: 700;
-  font-size: 14px;
-  box-shadow: 0 4px 10px rgba(0, 59, 112, 0.18);
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: #a51cbd !important;
+  color: white !important;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(165,28,189,0.2);
+  transition: all 0.3s ease;
   white-space: nowrap;
-  position: relative;
-  top: -8px;
+}
+
+.btn-nuevo-veterinario:hover {
+  background: #76218f !important;
+  transform: translateY(-2px);
 }
 
 .btn-nuevo-veterinario mat-icon {
-  margin-right: 6px;
+  margin-right: 5px;
 }
 
-/* TARJETA DE REGISTROS */
+/* ================================
+   TARJETA DE REGISTRO
+================================ */
 .tarjeta-registro {
-  background: #fff;
-  border: 1px solid #d0e0f3;
+  background: white;
+  padding: 22px;
   border-radius: 12px;
-  overflow: hidden;
+  border: 1px solid #e8e3eb;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
+/* ================================
+   TÍTULO DE SECCIÓN
+================================ */
 .titulo-seccion {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 16px 20px;
-  color: #fff;
-  background: linear-gradient(135deg, #0785d5, #003b70);
-  font-size: 16px;
-  font-weight: 700;
+  gap: 15px;
+  margin-bottom: 22px;
 }
 
 .numero-seccion {
-  width: 28px;
-  height: 28px;
+  min-width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  background: #f0dff5;
+  color: #9419b1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-/* TABLA */
+.titulo-seccion h2 {
+  color: #76218f;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.titulo-seccion p {
+  color: #999;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.icono-seccion {
+  margin-left: auto;
+  color: #a51cbd;
+  background: #f0dff5;
+  padding: 10px;
+  box-sizing: content-box;
+  border-radius: 9px;
+}
+
+/* ================================
+   TABLA
+================================ */
 .tabla-contenedor {
   width: 100%;
   overflow-x: auto;
+  border-radius: 8px;
 }
 
 table {
   width: 100%;
-  background: #fff;
+  background: white;
+  border-collapse: collapse;
 }
 
-th {
-  background: #e5f1fc;
-  color: #174a78;
-  font-weight: 700;
-  font-size: 13px;
+/* ENCABEZADOS */
+.mat-mdc-header-row {
+  background: #76218f;
+}
+
+.mat-mdc-header-cell {
+  color: white !important;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 16px 12px;
   white-space: nowrap;
 }
 
-td {
-  color: #294866;
+/* CELDAS */
+.mat-mdc-cell {
+  color: #555;
   font-size: 13px;
-  padding: 12px 16px;
+  padding: 14px 12px;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
 }
 
-tr.mat-mdc-row:hover {
-  background: #f3f8fe;
+.mat-mdc-row:nth-child(even) {
+  background: #faf7fc;
 }
 
+.mat-mdc-row:hover {
+  background: #f2e6f7;
+  transition: 0.2s;
+}
+
+/* ================================
+   IDENTIFICADOR
+================================ */
 .numero-id {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 30px;
-  height: 26px;
-  padding: 0 8px;
-  border-radius: 7px;
-  background: #e5f1fc;
-  color: #075397;
+  display: inline-block;
+  background: #f0dff5;
+  color: #76218f;
+  padding: 6px 11px;
+  border-radius: 6px;
   font-weight: 700;
 }
 
-/* DATOS DEL VETERINARIO */
+/* ================================
+   DATOS DEL VETERINARIO
+================================ */
 .dato-veterinario {
   display: flex;
   align-items: center;
   gap: 9px;
 }
 
-.dato-veterinario mat-icon {
-  color: #0785d5;
-}
-
-.dato-veterinario span {
+.dato-veterinario strong {
+  color: #76218f;
   font-weight: 600;
-  color: #174a78;
 }
 
-/* BOTONES DE ACCIONES */
-.acciones {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
+/* ================================
+   BOTONES DE ACCIONES
+================================ */
 .btn-editar {
-  color: #0785d5;
+  color: #a51cbd !important;
+  background: #f7eafa;
+  margin-right: 5px;
+  transition: 0.2s;
 }
 
 .btn-eliminar {
-  color: #d94343;
+  color: #e05268 !important;
+  background: #fff0f1;
+  transition: 0.2s;
 }
 
-/* SIN DATOS */
+.btn-editar:hover {
+  background: #ecd6f3;
+}
+
+.btn-eliminar:hover {
+  background: #ffe0e3;
+}
+
+/* ================================
+   SIN DATOS
+================================ */
 .sin-datos {
-  padding: 35px 15px;
   text-align: center;
-  color: #7890a8;
+  padding: 30px !important;
+  color: #999;
+  font-size: 14px;
 }
 
-.sin-datos mat-icon {
-  display: block;
-  margin: 0 auto 8px;
-  font-size: 35px;
-  width: 35px;
-  height: 35px;
-}
-
-/* PAGINADOR */
+/* ================================
+   PAGINADOR
+================================ */
 mat-paginator {
-  border-top: 1px solid #e1ebf5;
-  background: #fff;
+  background: white;
+  color: #76218f;
+  border-top: 1px solid #eee;
+  margin-top: 5px;
 }
 
-/* RESPONSIVE */
-@media (max-width: 900px) {
-  .contenedor {
-    padding: 18px;
-  }
-
-  .encabezado-info h1 {
-    font-size: 30px;
-  }
-
-  .tabla-contenedor table {
-    min-width: 850px;
-  }
+/* ================================
+   CAMPOS ANGULAR MATERIAL
+================================ */
+::ng-deep .mat-mdc-form-field {
+  --mdc-outlined-text-field-focus-outline-color: #a51cbd;
+  --mdc-outlined-text-field-focus-label-text-color: #a51cbd;
+  --mdc-outlined-text-field-caret-color: #a51cbd;
 }
 
-@media (max-width: 600px) {
+::ng-deep .mat-mdc-form-field.mat-focused
+.mat-mdc-floating-label {
+  color: #a51cbd !important;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+
   .contenedor {
-    padding: 12px;
+    padding: 15px;
   }
 
   .encabezado-principal {
-    aspect-ratio: 3 / 1;
-    padding: 18px;
+    padding: 20px;
   }
 
   .encabezado-info h1 {
-    font-size: 23px;
-  }
-
-  .encabezado-info p {
-    font-size: 13px;
+    font-size: 21px;
   }
 
   .campos-busqueda {
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
-  }
-
-  .buscador {
-    max-width: 100%;
+    gap: 5px;
   }
 
   .btn-nuevo-veterinario {
     width: 100%;
-    top: 0;
-    margin-bottom: 12px;
   }
 
-  /* COLORES DE LOS BOTONES */
-table td button.btn-editar {
-  color: #0877c9 !important;
-}
+  .tarjeta-busqueda,
+  .tarjeta-registro {
+    padding: 15px;
+  }
 
-table td button.btn-eliminar {
-  color: #e04444 !important;
-}
+  .tabla-contenedor table {
+    min-width: 850px;
+  }
 
+  .titulo-seccion h2 {
+    font-size: 17px;
+  }
 }

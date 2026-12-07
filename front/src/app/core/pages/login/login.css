@@ -1,366 +1,260 @@
 
-/* =========================================
-   CONFIGURACIÓN GENERAL
-========================================= */
-
-:host {
-  display: block;
-  min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #123d78;
-}
-
-* {
-  box-sizing: border-box;
-}
-
+/* ================================
+   CONTENEDOR PRINCIPAL
+================================ */
 .login-container {
   min-height: 100vh;
+  width: 100%;
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: center;
-  padding: 35px;
-  background: #e7f2ff;
-  background-image:
-    radial-gradient(circle at 10% 15%, #d2e7ff 0, transparent 25%),
-    radial-gradient(circle at 90% 85%, #c9e2ff 0, transparent 25%);
+  padding: 25px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #76218f, #a51cbd, #e6c9ef);
+  font-family: 'Roboto', sans-serif;
 }
 
-/* =========================================
+/* ================================
    TARJETA PRINCIPAL
-========================================= */
-
+================================ */
 .login-card {
-  display: flex;
   width: 100%;
-  max-width: 1300px;
-  min-height: 650px;
-  background: white;
-  border-radius: 30px;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 15px 40px rgba(20, 70, 130, 0.18);
-  border: 2px solid white;
+  box-shadow: 0 15px 45px rgba(49, 12, 62, 0.25);
+  animation: aparecer 0.6s ease;
 }
 
-/* =========================================
-   LADO IZQUIERDO - MASCOTAS
-========================================= */
-
-.login-image {
-  position: relative;
-  width: 50%;
-  min-height: 650px;
-  overflow: hidden;
-  background: #b9dcff;
-}
-
-.login-image > img {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  object-fit: cover;
-  object-position: center;
-}
-
-.image-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  min-height: 180px;
-  padding: 20px;
-  text-align: center;
-  color: white;
-  background: #06469c;
-  border-radius: 48% 52% 0 0 / 13% 12% 0 0;
-}
-
-.paw-icon {
-  font-size: 30px;
-  margin-bottom: 5px;
-}
-
-.image-overlay h2 {
-  margin: 0 0 12px;
-  font-size: 27px;
-  font-weight: 700;
-  font-style: italic;
-  line-height: 1.3;
-}
-
-.image-overlay p {
-  margin: 0;
-  font-size: 14px;
-}
-
-/* =========================================
-   LADO DERECHO - FORMULARIO
-========================================= */
-
+/* ================================
+   CONTENIDO DEL LOGIN
+================================ */
 .login-content {
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 45px 55px;
-  background: white;
+  padding: 40px 42px;
 }
 
-/* =========================================
-   ENCABEZADO Y LOGO
-========================================= */
-
+/* ================================
+   ENCABEZADO
+================================ */
 .login-header {
   text-align: center;
-  margin-bottom: 35px;
+  margin-bottom: 32px;
 }
 
+/* LOGOTIPO */
 .brand-logo {
-  width: 100%;
-  height: 170px;
+  width: 95px;
+  height: 95px;
+  margin: 0 auto 15px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 5px;
+  background: #f5eafa;
+  border-radius: 50%;
+  border: 3px solid #ead4f2;
+  box-shadow: 0 4px 12px rgba(118, 33, 143, 0.12);
 }
 
 .brand-logo img {
-  width: 230px;
-  height: 170px;
+  width: 75px;
+  height: 75px;
   object-fit: contain;
 }
 
+/* NOMBRE */
 .login-header h1 {
-  margin: 0;
-  color: #073f83;
-  font-size: 39px;
+  color: #76218f;
+  font-size: 29px;
   font-weight: 800;
-  line-height: 1.1;
+  margin: 0 0 10px;
+  letter-spacing: 0.5px;
 }
 
+/* SUBTÍTULO */
 .brand-subtitle {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
-  margin-top: 5px;
-}
-
-.brand-subtitle span {
-  width: 75px;
-  height: 2px;
-  background: #0878dc;
-}
-
-.brand-subtitle p {
-  margin: 0;
-  color: #0871c9;
-  font-size: 18px;
-  font-style: italic;
-}
-
-.welcome {
-  margin-top: 25px;
-  color: #64748b;
-  font-size: 15px;
-}
-
-/* =========================================
-   CAMPOS DEL FORMULARIO
-========================================= */
-
-.form-group {
+  gap: 10px;
   margin-bottom: 22px;
 }
 
+.brand-subtitle span {
+  width: 35px;
+  height: 2px;
+  background: #a51cbd;
+  border-radius: 5px;
+}
+
+.brand-subtitle p {
+  color: #a51cbd;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+/* BIENVENIDA */
+.welcome {
+  color: #777;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ================================
+   FORMULARIO
+================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+/* ETIQUETAS */
 .form-group label {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-  color: #123e78;
-  font-size: 15px;
+  gap: 9px;
+  color: #76218f;
+  font-size: 13px;
   font-weight: 700;
+  margin-bottom: 10px;
 }
 
+/* ICONOS */
 .field-icon {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-  background: #e4f1ff;
-  font-size: 21px;
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
 }
 
+/* INPUTS */
 .form-group input {
   width: 100%;
   height: 48px;
-  padding: 0 16px;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
+  padding: 0 15px;
+  box-sizing: border-box;
+  border: 1.5px solid #e5d9e9;
+  border-radius: 9px;
   outline: none;
-  background: white;
-  color: #1e293b;
-  font-size: 15px;
-  transition: 0.2s;
-}
-
-.form-group input:focus {
-  border-color: #0878e8;
-  box-shadow: 0 0 0 3px rgba(8, 120, 232, 0.12);
+  background: #fcfaff;
+  color: #444;
+  font-size: 13px;
+  transition: all 0.3s ease;
 }
 
 .form-group input::placeholder {
-  color: #94a3b8;
+  color: #aaa;
 }
 
-/* =========================================
-   ERRORES
-========================================= */
+.form-group input:focus {
+  border-color: #a51cbd;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(165, 28, 189, 0.10);
+}
 
+/* ================================
+   MENSAJES DE ERROR
+================================ */
 .error {
-  display: block;
+  color: #dc3545;
+  font-size: 11px;
   margin-top: 7px;
-  color: #dc2626;
-  font-size: 13px;
 }
 
 .alert-error {
-  padding: 12px;
+  padding: 12px 15px;
   margin-bottom: 18px;
-  border-radius: 9px;
-  background: #fee2e2;
-  color: #991b1b;
-  font-size: 14px;
+  border-radius: 8px;
+  background: #fff0f1;
+  border: 1px solid #ffcbd1;
+  color: #d13c50;
+  font-size: 12px;
+  text-align: center;
 }
 
-/* =========================================
+/* ================================
    BOTÓN INICIAR SESIÓN
-========================================= */
-
-button {
+================================ */
+.login-content button[type="submit"] {
   width: 100%;
-  min-height: 56px;
+  height: 49px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 14px;
+  align-items: center;
+  gap: 10px;
   border: none;
-  border-radius: 13px;
-  background: linear-gradient(100deg, #0879e9, #0750bd);
+  border-radius: 9px;
+  background: linear-gradient(90deg, #76218f, #a51cbd);
   color: white;
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 7px 15px rgba(0, 83, 190, 0.2);
-  transition: 0.2s;
+  box-shadow: 0 4px 12px rgba(118, 33, 143, 0.22);
+  transition: all 0.3s ease;
 }
 
-button:hover:not(:disabled) {
-  background: linear-gradient(100deg, #0566cc, #063e9b);
+.login-content button[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(90deg, #621879, #8e16a5);
   transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(118, 33, 143, 0.3);
 }
 
-button:disabled {
-  opacity: 0.6;
+.login-content button[type="submit"]:disabled {
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
-button span {
-  font-size: 23px;
+.login-content button[type="submit"] span {
+  font-size: 19px;
 }
 
-/* =========================================
-   PIE DEL LOGIN
-========================================= */
+/* ================================
+   ANIMACIÓN
+================================ */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
 
-.login-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid #dbe3ed;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.login-footer span {
-  font-size: 24px;
-}
-
-.login-footer p {
-  margin: 0;
-  color: #0750a0;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-/* =========================================
-   DISEÑO RESPONSIVE
-========================================= */
-
-@media (max-width: 900px) {
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 480px) {
 
   .login-container {
-    padding: 20px;
+    padding: 15px;
   }
 
   .login-card {
-    max-width: 600px;
-    flex-direction: column;
-  }
-
-  .login-image {
-    width: 100%;
-    min-height: 380px;
+    max-width: 100%;
+    border-radius: 15px;
   }
 
   .login-content {
-    width: 100%;
-    padding: 35px;
-  }
-
-}
-
-@media (max-width: 500px) {
-
-  .login-container {
-    padding: 12px;
-  }
-
-  .login-image {
-    min-height: 300px;
-  }
-
-  .login-content {
-    padding: 25px 20px;
+    padding: 32px 23px;
   }
 
   .login-header h1 {
-    font-size: 32px;
+    font-size: 25px;
   }
 
-  .brand-subtitle span {
-    width: 40px;
+  .brand-logo {
+    width: 82px;
+    height: 82px;
   }
 
-  .image-overlay h2 {
-    font-size: 23px;
+  .brand-logo img {
+    width: 65px;
+    height: 65px;
   }
-
-  .field-icon {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  padding: 8px;
-  box-sizing: border-box;
-  background: #e8f3ff;
-  border-radius: 10px;
-  margin-right: 10px;
-  vertical-align: middle;
-}
-
 }

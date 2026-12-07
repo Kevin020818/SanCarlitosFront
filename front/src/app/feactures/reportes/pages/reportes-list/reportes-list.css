@@ -1,316 +1,251 @@
-:host {
-  display: block;
-  min-height: 100%;
-  background: #edf3fc;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #173b5e;
-}
 
-* {
+/* ================================
+   CONTENEDOR PRINCIPAL
+================================ */
+.reportes-container {
+  min-height: 100vh;
+  padding: 30px 35px;
+  background: #f1f1f3;
+  font-family: 'Roboto', sans-serif;
   box-sizing: border-box;
 }
 
-.reportes-container {
-  max-width: 1600px;
-  margin: auto;
-  padding: 25px;
-}
-
-/* =========================
+/* ================================
    BANNER PRINCIPAL
-========================= */
-
+================================ */
 .banner-principal {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-height: 230px;
-  padding: 35px;
+  min-height: 190px;
+  padding: 35px 40px;
+  margin-bottom: 35px;
+  background: linear-gradient(110deg, #76218f, #a51cbd);
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(118, 33, 143, 0.2);
+  position: relative;
   overflow: hidden;
-  border-radius: 18px;
-  background: linear-gradient(120deg, #123d68, #2479b9);
-  box-shadow: 0 5px 18px rgba(16, 47, 83, .12);
+}
+
+.banner-principal::after {
+  content: '🐾';
+  position: absolute;
+  right: 55px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 110px;
+  opacity: 0.13;
 }
 
 .banner-texto {
   max-width: 600px;
+  position: relative;
   z-index: 1;
 }
 
 .etiqueta {
   display: inline-block;
-  padding: 7px 13px;
+  color: white;
+  background: rgba(255,255,255,0.18);
+  padding: 7px 14px;
   border-radius: 20px;
-  background: rgba(255,255,255,.17);
-  color: #fff;
-  font-size: 11px;
-  font-weight: bold;
+  font-size: 10px;
+  font-weight: 700;
   letter-spacing: 1.5px;
+  margin-bottom: 15px;
 }
 
 .banner-texto h1 {
-  margin: 17px 0 10px;
-  color: #fff;
+  color: white;
   font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 12px;
 }
 
 .banner-texto p {
-  color: #eaf4ff;
-  font-size: 15px;
-  line-height: 1.6;
+  color: #f0dff5;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
 }
 
-.frase {
-  display: block;
-  margin-top: 20px;
-  color: #fff;
-  font-size: 13px;
-}
-
-/* =========================
+/* ================================
    TÍTULO DE REPORTES
-========================= */
-
+================================ */
 .titulo-reportes {
-  margin: 30px 0 20px;
+  margin-bottom: 25px;
 }
 
 .titulo-reportes h2 {
-  margin: 0;
-  color: #173b5e;
-  font-size: 21px;
+  color: #76218f;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0 0 7px;
 }
 
 .titulo-reportes p {
-  margin-top: 7px;
-  color: #40566d;
-  font-size: 14px;
+  color: #888;
+  font-size: 13px;
+  margin: 0;
 }
 
-/* =========================
-   CONTENEDOR DE TARJETAS
-========================= */
-
+/* ================================
+   GRID DE REPORTES
+================================ */
 .reportes-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  width: 100%;
-  margin-top: 20px;
+  gap: 25px;
 }
 
-/* =========================
+/* ================================
    TARJETAS
-========================= */
-
+================================ */
 .reporte-card {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 280px;
-  overflow: hidden;
-  border: 1px solid #e0eaf5;
-  border-radius: 18px;
-  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 230px;
+  padding: 28px;
+  background: white;
+  border-radius: 14px;
   text-decoration: none;
-  color: #173b5e;
-  box-shadow: 0 5px 18px rgba(20, 50, 90, .12);
-  cursor: pointer;
-  transition: transform .25s ease, box-shadow .25s ease;
+  border: 1px solid #e8e3eb;
+  border-left: 5px solid #a51cbd;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
 .reporte-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(20, 50, 90, .18);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(118,33,143,0.14);
+  border-left-color: #76218f;
 }
 
-/* =========================
-   IMÁGENES
-========================= */
-
-.reporte-imagen {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.reporte-imagen img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform .35s ease;
-}
-
-.reporte-card:hover .reporte-imagen img {
-  transform: scale(1.025);
-}
-
-/* =========================
-   CONTENIDO SOBRE IMAGEN
-========================= */
-
+/* ================================
+   CONTENIDO
+================================ */
 .reporte-contenido {
-  position: absolute;
-  top: 50%;
-  left: 49%;
-  width: 47%;
-  transform: translateY(-50%);
-  padding: 10px 15px;
-  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .reporte-contenido h2 {
+  color: #76218f;
+  font-size: 20px;
+  font-weight: 700;
   margin: 0 0 12px;
-  color: #12366d;
-  font-size: 23px;
-  font-weight: 800;
 }
 
 .reporte-contenido p {
-  margin: 0 0 14px;
-  color: #344b69;
-  font-size: 14px;
-  line-height: 1.5;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 18px;
 }
 
-/* ETIQUETAS */
-
+/* ================================
+   ETIQUETA DEL REPORTE
+================================ */
 .etiqueta-reporte {
   display: inline-block;
-  padding: 7px 15px;
+  align-self: flex-start;
+  background: #f0dff5;
+  color: #76218f;
+  padding: 6px 13px;
   border-radius: 20px;
-  background: #dceeff;
-  color: #1266ad;
-  font-size: 13px;
-  font-weight: bold;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 20px;
 }
 
-/* =========================
-   BOTONES
-========================= */
-
+/* ================================
+   BOTÓN VER REPORTE
+================================ */
 .btn-reporte {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: 100%;
-  margin-top: 17px;
-  padding: 13px;
-  border-radius: 10px;
-  background: #0874ca;
+  gap: 9px;
+  background: #a51cbd;
   color: white;
-  font-size: 15px;
-  font-weight: bold;
-  transition: background .2s ease;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-reporte:hover {
+  background: #76218f;
 }
 
 .btn-reporte .material-icons {
-  font-size: 20px;
+  font-size: 19px;
 }
 
 .btn-reporte .flecha {
   margin-left: auto;
+  transition: transform 0.3s ease;
 }
 
-/* BOTÓN INGRESOS */
-
-.ingresos .btn-reporte:hover {
-  background: #075ba5;
+.reporte-card:hover .flecha {
+  transform: translateX(5px);
 }
 
-/* BOTÓN AGENDA */
-
-.agenda .btn-reporte {
-  background: #269e59;
+/* ================================
+   TARJETA DE INGRESOS
+================================ */
+.reporte-card.ingresos {
+  border-top: 3px solid #a51cbd;
 }
 
-.agenda .btn-reporte:hover {
-  background: #187c42;
+/* ================================
+   TARJETA DE AGENDA
+================================ */
+.reporte-card.agenda {
+  border-top: 3px solid #76218f;
 }
 
-/* =========================
-   PIE DE PÁGINA
-========================= */
-
-.reportes-footer {
-  margin-top: 35px;
-  padding: 15px;
-  color: #40566d;
-  font-size: 12px;
-  text-align: center;
-}
-
-/* =========================
+/* ================================
    RESPONSIVE
-========================= */
-
-@media (max-width: 1100px) {
-
-  .reporte-contenido h2 {
-    font-size: 19px;
-  }
-
-  .reporte-contenido p {
-    font-size: 12px;
-  }
-
-  .btn-reporte {
-    padding: 10px;
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 900px) {
-
-  .reportes-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .reporte-card {
-    height: 260px;
-  }
-}
-
-@media (max-width: 600px) {
+================================ */
+@media (max-width: 768px) {
 
   .reportes-container {
     padding: 15px;
   }
 
   .banner-principal {
-    min-height: 210px;
-    padding: 23px;
+    padding: 25px 20px;
+    min-height: 170px;
   }
 
   .banner-texto h1 {
     font-size: 23px;
   }
 
-  .reporte-card {
-    height: 230px;
-  }
-
-  .reporte-contenido {
-    left: 46%;
-    width: 52%;
-    padding: 8px;
-  }
-
-  .reporte-contenido h2 {
-    font-size: 16px;
-  }
-
-  .reporte-contenido p {
-    font-size: 11px;
-  }
-
-  .btn-reporte {
-    padding: 9px;
+  .banner-texto p {
     font-size: 12px;
+  }
+
+  .banner-principal::after {
+    right: 15px;
+    font-size: 65px;
+  }
+
+  .reportes-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .reporte-card {
+    min-height: 210px;
+    padding: 22px;
+  }
+
+  .titulo-reportes h2 {
+    font-size: 20px;
   }
 }

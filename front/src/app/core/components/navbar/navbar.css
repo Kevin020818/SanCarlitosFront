@@ -1,25 +1,28 @@
-/* ESTRUCTURA GENERAL */
-* {
-  box-sizing: border-box;
-}
 
+/* ================================
+   LAYOUT GENERAL
+================================ */
 .layout {
   display: flex;
   min-height: 100vh;
-  background: #f4f6f9;
-  font-family: Arial, sans-serif;
+  background: #f1f1f3;
+  font-family: 'Roboto', sans-serif;
 }
 
-/* MENÚ LATERAL */
+/* ================================
+   MENÚ LATERAL
+================================ */
 .sidebar {
   width: 260px;
   min-width: 260px;
-  background: #172554;
+  background: linear-gradient(180deg, #76218f 0%, #57156e 100%);
   color: white;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s ease;
   min-height: 100vh;
+  transition: all 0.3s ease;
+  box-shadow: 4px 0 15px rgba(75, 20, 90, 0.15);
+  z-index: 100;
   overflow: hidden;
 }
 
@@ -28,95 +31,67 @@
   min-width: 75px;
 }
 
-
-/* LOGOTIPO SAN CARLITOS */
+/* ================================
+   LOGOTIPO
+================================ */
 .logo {
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 22px 18px;
-  min-height: 90px;
+  gap: 12px;
+  padding: 24px 18px;
+  min-height: 85px;
+  box-sizing: border-box;
   white-space: nowrap;
 }
 
 .logo-icon {
-  width: 46px;
-  height: 46px;
-  min-width: 46px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  font-size: 25px;
-  font-weight: bold;
-  color: white;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
-}
-
-
-/* IMAGEN DEL LOGOTIPO */
-
-.logo-icon {
-  width: 60px;
-  height: 60px;
-  min-width: 60px;
-  flex: 0 0 60px;
-  display: flex;
   align-items: center;
-  justify-content: center;
-  background: transparent;
-  border-radius: 0;
-  padding: 0;
-  box-shadow: none;
-  overflow: visible;
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .logo-icon img {
-  display: block;
-  width: 100%;
-  height: 100%;
+  width: 35px;
+  height: 35px;
   object-fit: contain;
 }
 
 .logo-text h2 {
+  font-size: 19px;
   margin: 0;
-  font-size: 20px;
+  color: white;
   font-weight: 700;
-  letter-spacing: 0.3px;
-  color: #ffffff;
 }
 
 .logo-text small {
-  display: block;
-  margin-top: 4px;
-  color: #bfdbfe;
-  font-size: 12px;
-  letter-spacing: 0.4px;
+  font-size: 11px;
+  color: #ead5f1;
 }
 
-
-.sidebar.cerrado .logo-text,
-.sidebar.cerrado .usuario-info,
-.sidebar.cerrado .menu-titulo,
-.sidebar.cerrado .menu a span,
-.sidebar.cerrado .sidebar-footer span {
-  display: none;
-}
-
-/* SEPARADORES */
+/* ================================
+   SEPARADORES
+================================ */
 .separador {
   height: 1px;
-  background: rgba(255, 255, 255, 0.15);
-  margin: 5px 15px;
+  background: rgba(255,255,255,0.16);
+  margin: 0 17px;
 }
 
-/* USUARIO */
+/* ================================
+   INFORMACIÓN DEL USUARIO
+================================ */
 .usuario {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 18px;
+  padding: 19px 17px;
+  overflow: hidden;
   white-space: nowrap;
 }
 
@@ -124,153 +99,241 @@
   width: 42px;
   height: 42px;
   min-width: 42px;
-  background: #334155;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: rgba(255,255,255,0.18);
+  border-radius: 50%;
 }
 
+.avatar mat-icon,
 .avatar i {
-  font-size: 28px;
+  font-size: 29px;
+  color: white;
 }
 
 .usuario-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   overflow: hidden;
 }
 
 .usuario-info strong {
-  font-size: 14px;
+  color: white;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .usuario-info small {
-  color: #cbd5e1;
-  font-size: 12px;
+  color: #e6c6ef;
+  font-size: 11px;
 }
 
-/* NAVEGACIÓN */
+/* ================================
+   NAVEGACIÓN
+================================ */
 .menu {
   flex: 1;
-  padding: 15px 10px;
+  padding: 18px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .menu-titulo {
   display: block;
-  color: #94a3b8;
-  font-size: 11px;
-  font-weight: bold;
+  color: #d8b2e5;
+  font-size: 10px;
+  font-weight: 700;
   letter-spacing: 1px;
-  padding: 15px 10px 8px;
+  padding: 15px 12px 9px;
   white-space: nowrap;
 }
 
+/* OPCIONES */
 .menu a {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  margin-bottom: 5px;
-  border-radius: 8px;
-  color: #cbd5e1;
+  gap: 13px;
   text-decoration: none;
-  font-size: 14px;
-  transition: all 0.2s ease;
+  color: #f5eafa;
+  padding: 12px 13px;
+  margin-bottom: 5px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.25s ease;
   white-space: nowrap;
+  border-left: 3px solid transparent;
 }
 
 .menu a i {
   font-size: 21px;
   min-width: 22px;
+  text-align: center;
 }
 
+/* EFECTO HOVER */
 .menu a:hover {
-  background: #263b70;
+  background: rgba(255,255,255,0.13);
   color: white;
+  transform: translateX(3px);
 }
 
+/* OPCIÓN ACTIVA */
 .menu a.activo {
-  background: #2563eb;
-  color: white;
+  background: white;
+  color: #76218f;
+  font-weight: 700;
+  border-left: 3px solid #dba6ed;
+  box-shadow: 0 3px 10px rgba(30, 0, 40, 0.12);
 }
 
-/* PIE DEL MENÚ */
+.menu a.activo i {
+  color: #a51cbd;
+}
+
+/* ================================
+   CERRAR SESIÓN
+================================ */
 .sidebar-footer {
-  padding: 15px 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 15px 12px;
+  border-top: 1px solid rgba(255,255,255,0.15);
 }
 
 .sidebar-footer button {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 13px;
   padding: 12px 14px;
   border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: #fecaca;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  font-size: 14px;
-  text-align: left;
+  transition: 0.3s;
+  white-space: nowrap;
 }
 
 .sidebar-footer button:hover {
-  background: #7f1d1d;
-  color: white;
+  background: #fff;
+  color: #76218f;
 }
 
-/* CONTENIDO PRINCIPAL */
+.sidebar-footer button i {
+  font-size: 21px;
+}
+
+/* ================================
+   SIDEBAR CERRADO
+================================ */
+.sidebar.cerrado .logo-text,
+.sidebar.cerrado .usuario-info,
+.sidebar.cerrado .menu-titulo,
+.sidebar.cerrado .menu a span,
+.sidebar.cerrado .sidebar-footer button span {
+  display: none;
+}
+
+.sidebar.cerrado .logo {
+  justify-content: center;
+  padding: 20px 10px;
+}
+
+.sidebar.cerrado .usuario {
+  justify-content: center;
+  padding: 18px 5px;
+}
+
+.sidebar.cerrado .menu {
+  padding: 18px 9px;
+}
+
+.sidebar.cerrado .menu a {
+  justify-content: center;
+  padding: 13px 5px;
+}
+
+.sidebar.cerrado .menu a:hover {
+  transform: none;
+}
+
+.sidebar.cerrado .sidebar-footer button {
+  justify-content: center;
+  padding: 13px 5px;
+}
+
+/* ================================
+   CONTENIDO PRINCIPAL
+================================ */
 .contenido-principal {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  background: #f1f1f3;
 }
 
-/* BARRA SUPERIOR */
+/* ================================
+   BARRA SUPERIOR
+================================ */
 .topbar {
-  height: 70px;
-  min-height: 70px;
+  height: 72px;
+  min-height: 72px;
   background: white;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 25px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 0 28px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  border-bottom: 1px solid #eee5f1;
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 
+/* BOTÓN MENÚ */
 .btn-menu {
+  width: 40px;
+  height: 40px;
   border: none;
-  background: transparent;
-  color: #334155;
+  border-radius: 9px;
+  background: #f0dff5;
+  color: #76218f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  padding: 8px;
-  border-radius: 6px;
+  transition: 0.3s;
 }
 
 .btn-menu:hover {
-  background: #f1f5f9;
+  background: #a51cbd;
+  color: white;
 }
 
 .btn-menu i {
-  font-size: 26px;
+  font-size: 23px;
 }
 
+/* TÍTULO */
 .titulo {
   flex: 1;
-  margin-left: 15px;
+  margin-left: 20px;
+  color: #76218f;
   font-size: 17px;
-  font-weight: 600;
-  color: #1e293b;
+  font-weight: 700;
 }
 
+/* USUARIO TOPBAR */
 .topbar-derecha {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .usuario-topbar {
@@ -280,8 +343,8 @@
 }
 
 .usuario-topbar > i {
-  font-size: 30px;
-  color: #64748b;
+  color: #a51cbd;
+  font-size: 34px;
 }
 
 .usuario-topbar div {
@@ -291,40 +354,53 @@
 }
 
 .usuario-topbar strong {
-  font-size: 13px;
-  color: #1e293b;
+  color: #76218f;
+  font-size: 12px;
 }
 
 .usuario-topbar small {
+  color: #999;
   font-size: 11px;
-  color: #64748b;
 }
 
+/* BOTÓN SALIR */
 .btn-salir {
-  border: none;
-  background: #fee2e2;
-  color: #dc2626;
   width: 38px;
   height: 38px;
-  border-radius: 8px;
+  border: none;
+  border-radius: 9px;
+  background: #fff0f1;
+  color: #e05268;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
 }
 
 .btn-salir:hover {
-  background: #fecaca;
+  background: #e05268;
+  color: white;
 }
 
-/* CONTENIDO DE LAS PÁGINAS */
+/* ================================
+   CONTENIDO DE LOS MÓDULOS
+================================ */
 .contenido {
-  padding: 25px;
   flex: 1;
+  padding: 0;
+  min-width: 0;
+  background: #f1f1f3;
 }
 
-/* RESPONSIVE */
+/* ================================
+   RESPONSIVE
+================================ */
 @media (max-width: 768px) {
+
   .sidebar {
-    width: 230px;
-    min-width: 230px;
+    width: 250px;
+    min-width: 250px;
   }
 
   .sidebar.cerrado {
@@ -332,19 +408,36 @@
     min-width: 0;
   }
 
-  .titulo {
-    font-size: 14px;
-  }
-
-  .usuario-topbar {
+  .sidebar.cerrado > * {
     display: none;
   }
 
   .topbar {
     padding: 0 12px;
+    height: 62px;
+    min-height: 62px;
   }
 
-  .contenido {
-    padding: 15px;
+  .titulo {
+    font-size: 13px;
+    margin-left: 12px;
+  }
+
+  .usuario-topbar div {
+    display: none;
+  }
+
+  .topbar-derecha {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 400px) {
+  .titulo {
+    font-size: 11px;
+  }
+
+  .usuario-topbar > i {
+    font-size: 28px;
   }
 }

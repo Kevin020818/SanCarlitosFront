@@ -64,14 +64,16 @@ export class VeterinariosList implements OnInit {
     this.listar();
   }
 
- listar() {
+ 
+listar(): void {
+
   const consulta = {
-  pageNumber: this.paginaActual + 1,
-  pageSize: this.tamanioPagina,
-  nombre: this.filtro || undefined,
-  apellido: this.filtro || undefined,
-  especialidad: this.filtro || undefined
-};
+    pageNumber: this.paginaActual + 1,
+    pageSize: this.tamanioPagina,
+    nombre: this.filtro || undefined,
+    apellido: this.filtro || undefined,
+    especialidad: this.filtro || undefined
+  };
 
   this.veterinarioServices.listarPaginado(consulta).subscribe({
     next: respuesta => {
@@ -80,7 +82,10 @@ export class VeterinariosList implements OnInit {
       this.paginaActual = respuesta.pageNumber - 1;
       this.tamanioPagina = respuesta.pageSize;
     },
-    error: () => this.mensaje('Error al cargar los veterinarios')
+    error: error => {
+      console.error('Error al cargar veterinarios:', error);
+      this.mensaje('Error al cargar los veterinarios');
+    }
   });
 }
 

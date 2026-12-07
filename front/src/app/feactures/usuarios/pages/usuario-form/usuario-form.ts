@@ -12,7 +12,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { Usuario } from '../../models/usuario';
-import { MatIconModule } from '@angular/material/icon';
 
 
 
@@ -26,8 +25,7 @@ import { MatIconModule } from '@angular/material/icon';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
-    MatButtonModule,
-    MatIconModule
+    MatButtonModule
   ],
   templateUrl: './usuario-form.html',
   styleUrl: './usuario-form.css'
@@ -41,7 +39,6 @@ export class UsuarioForm implements OnInit {
   usuario = inject<Usuario | null>(MAT_DIALOG_DATA);
 
   titulo = 'Registrar usuario';
-  mostrarPassword = false;
 
   formulario = this.fb.group({
     nombreUsuario: ['', Validators.required],

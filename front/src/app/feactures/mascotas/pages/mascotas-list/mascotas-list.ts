@@ -48,6 +48,8 @@ export class MascotasList {
   private dialog = inject(MatDialog);
   private snackBar = inject(MatSnackBar);
 
+
+
   // COLUMNAS DE LA TABLA
   columnas: string[] = [
     'id',

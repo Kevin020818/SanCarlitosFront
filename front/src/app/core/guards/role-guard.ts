@@ -1,4 +1,3 @@
-
 import { inject } from '@angular/core';
 
 import {
@@ -14,13 +13,10 @@ export const roleGuard: CanActivateFn = (route) => {
 
   const router = inject(Router);
 
-  // Obtener los roles permitidos para la ruta
   const rolesPermitidos = route.data['roles'] as string[];
 
-  // Obtener el rol del usuario autenticado
   const rolUsuario = authService.obtenerRol();
 
-  // Verificar autenticación y autorización
   if (
     authService.estaAutenticado() &&
     rolesPermitidos.includes(rolUsuario ?? '')
@@ -30,7 +26,6 @@ export const roleGuard: CanActivateFn = (route) => {
 
   }
 
-  // Si no tiene permisos, enviar a acceso denegado
   return router.createUrlTree(['/acceso-denegado']);
 
 };

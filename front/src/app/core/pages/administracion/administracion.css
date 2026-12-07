@@ -1,0 +1,638 @@
+/* =====================================
+   PANEL ADMINISTRATIVO SAN CARLITOS
+   SIN SEGUNDO MENU LATERAL
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+.admin-container {
+  width: 100%;
+  min-height: 100vh;
+  background: #f0f4fa;
+  color: #193653;
+  font-family: Arial, sans-serif;
+}
+
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
+
+.contenido {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =====================================
+   BARRA SUPERIOR
+===================================== */
+
+.topbar {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  background: #fff;
+  border-bottom: 1px solid #dce5ef;
+  box-shadow: 0 2px 8px rgba(20,50,90,.05);
+}
+
+.topbar-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #30465f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.topbar-titulo .material-icons {
+  color: #1765a5;
+  font-size: 23px;
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.usuario-icono .material-icons {
+  color: #2875b3;
+  font-size: 33px;
+}
+
+.usuario-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.usuario-datos strong {
+  color: #29415d;
+  font-size: 12px;
+}
+
+.usuario-datos small {
+  color: #667990;
+  font-size: 10px;
+}
+
+.usuario-rol .material-icons {
+  color: #15966c;
+  font-size: 19px;
+}
+
+/* =====================================
+   DASHBOARD
+===================================== */
+
+.dashboard {
+  width: 100%;
+  max-width: 1650px;
+  margin: auto;
+  padding: 28px;
+}
+
+/* =====================================
+   BIENVENIDA
+===================================== */
+
+.bienvenida {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  min-height: 160px;
+  padding: 30px 38px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(110deg, #103f72, #087ca6);
+  border-radius: 19px;
+  box-shadow: 0 7px 20px rgba(16,62,112,.17);
+}
+
+.bienvenida::after {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -65px;
+  bottom: -190px;
+  border: 35px solid rgba(255,255,255,.09);
+  border-radius: 50%;
+}
+
+.bienvenida-icono {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 17px;
+}
+
+.bienvenida-icono .material-icons {
+  font-size: 43px;
+}
+
+.bienvenida-texto {
+  position: relative;
+  z-index: 1;
+}
+
+.bienvenida-texto > span {
+  color: #bce5f5;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 2px;
+}
+
+.bienvenida-texto h1 {
+  margin: 8px 0;
+  color: white;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.bienvenida-texto p {
+  margin: 0;
+  color: #e0f0fa;
+  font-size: 13px;
+}
+
+.bienvenida-huella {
+  margin-left: auto;
+  padding-right: 35px;
+  opacity: .13;
+}
+
+.bienvenida-huella .material-icons {
+  font-size: 115px;
+}
+
+/* =====================================
+   ESTADÍSTICAS
+===================================== */
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 22px;
+}
+
+.estadistica-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 125px;
+  padding: 19px;
+  background: white;
+  border: 1px solid #dce6f1;
+  border-radius: 15px;
+  box-shadow: 0 4px 13px rgba(30,60,100,.06);
+  transition: .2s;
+}
+
+.estadistica-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(30,60,100,.10);
+}
+
+.estadistica-icono {
+  width: 57px;
+  height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 15px;
+}
+
+.estadistica-icono .material-icons {
+  font-size: 31px;
+}
+
+.estadistica-card > div:last-child {
+  min-width: 0;
+}
+
+.estadistica-card span {
+  color: #435972;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.estadistica-card h2 {
+  margin: 7px 0;
+  color: #153e68;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.estadistica-card small {
+  color: #63758b;
+  font-size: 10px;
+}
+
+.mascotas .estadistica-icono {
+  color: #1475cb;
+  background: #e5f1ff;
+}
+
+.propietarios .estadistica-icono {
+  color: #119b7b;
+  background: #e0f7ef;
+}
+
+.veterinarios .estadistica-icono {
+  color: #6553c8;
+  background: #eeeaff;
+}
+
+.consultas .estadistica-icono {
+  color: #168d69;
+  background: #e6f7e8;
+}
+
+/* =====================================
+   PANELES CENTRALES
+===================================== */
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.panel-card {
+  min-width: 0;
+  padding: 23px;
+  background: white;
+  border: 1px solid #dce6f1;
+  border-radius: 17px;
+  box-shadow: 0 4px 15px rgba(30,60,100,.06);
+}
+
+/* =====================================
+   TÍTULOS DE PANELES
+===================================== */
+
+.panel-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.titulo-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #176fc0;
+  background: #e8f2ff;
+  border-radius: 11px;
+}
+
+.titulo-icono .material-icons {
+  font-size: 24px;
+}
+
+.panel-titulo h2 {
+  margin: 0 0 5px;
+  color: #173e68;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.panel-titulo p {
+  margin: 0;
+  color: #61758d;
+  font-size: 11px;
+}
+
+/* =====================================
+   ACTIVIDAD DEL SISTEMA
+===================================== */
+
+.grafico-vacio {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  background: #f0f5fc;
+  border: 1px dashed #b9cde3;
+  border-radius: 12px;
+}
+
+.grafico-icono .material-icons {
+  color: #5089bd;
+  font-size: 52px;
+}
+
+.grafico-vacio h3 {
+  margin: 12px 0 7px;
+  color: #315779;
+  font-size: 15px;
+}
+
+.grafico-vacio p {
+  max-width: 280px;
+  margin: 0;
+  color: #53677f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   ACCESOS RÁPIDOS
+===================================== */
+
+.accesos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.acceso-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 16px 12px;
+  background: #edf4fd;
+  border: 1px solid #d9e6f5;
+  border-radius: 12px;
+  transition: .2s;
+}
+
+.acceso-item:hover {
+  background: #e1edfb;
+  transform: translateY(-2px);
+}
+
+.acceso-item > .material-icons:first-child {
+  color: #1975c5;
+  font-size: 27px;
+}
+
+.acceso-item div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.acceso-item strong {
+  color: #23466d;
+  font-size: 11px;
+}
+
+.acceso-item small {
+  color: #536b86;
+  font-size: 10px;
+}
+
+.acceso-item .flecha {
+  color: #3787cb;
+  font-size: 21px;
+}
+
+/* =====================================
+   ACTIVIDAD RECIENTE
+===================================== */
+
+.actividad-placeholder {
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #f0f5fc;
+  border-radius: 12px;
+}
+
+.actividad-placeholder .material-icons {
+  color: #6489ad;
+  font-size: 43px;
+}
+
+.actividad-placeholder p {
+  margin: 0;
+  color: #53677f;
+  font-size: 12px;
+}
+
+/* =====================================
+   INFORMACIÓN DEL SISTEMA
+===================================== */
+
+.informacion-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.informacion-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e2eaf3;
+}
+
+.informacion-fila span {
+  color: #53677f;
+  font-size: 12px;
+}
+
+.informacion-fila strong {
+  color: #29496c;
+  font-size: 12px;
+  text-align: right;
+}
+
+.informacion-fila .estado {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #13845f;
+}
+
+.estado i {
+  width: 9px;
+  height: 9px;
+  background: #19b779;
+  border-radius: 50%;
+}
+
+.marca-sistema {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-top: 20px;
+}
+
+.marca-sistema .material-icons {
+  color: #3685c2;
+  font-size: 37px;
+}
+
+.marca-sistema strong {
+  color: #1c4e7b;
+  font-size: 17px;
+}
+
+.marca-sistema small {
+  color: #64758a;
+  font-size: 11px;
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 28px 10px 10px;
+  color: #536e89;
+}
+
+.dashboard-footer > span:first-child {
+  font-family: cursive;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.dashboard-footer .material-icons {
+  color: #d87991;
+  font-size: 18px;
+}
+
+.dashboard-footer .huella {
+  color: #3986bd;
+  font-size: 22px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1200px) {
+
+  .estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 800px) {
+
+  .dashboard {
+    padding: 18px;
+  }
+
+}
+
+@media (max-width: 550px) {
+
+  .topbar {
+    height: 60px;
+    padding: 0 12px;
+  }
+
+  .topbar-titulo {
+    font-size: 11px;
+  }
+
+  .usuario-datos,
+  .usuario-rol {
+    display: none;
+  }
+
+  .dashboard {
+    padding: 12px;
+  }
+
+  .bienvenida {
+    min-height: 135px;
+    padding: 20px 15px;
+    gap: 12px;
+  }
+
+  .bienvenida-icono {
+    width: 48px;
+    height: 48px;
+  }
+
+  .bienvenida-icono .material-icons {
+    font-size: 28px;
+  }
+
+  .bienvenida-texto h1 {
+    font-size: 19px;
+  }
+
+  .bienvenida-texto p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .bienvenida-huella {
+    display: none;
+  }
+
+  .estadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .estadistica-card {
+    min-height: 100px;
+  }
+
+  .accesos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-card {
+    padding: 16px;
+  }
+
+  .informacion-fila {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .informacion-fila strong {
+    text-align: left;
+  }
+
+  .dashboard-footer > span:first-child {
+    font-size: 13px;
+  }
+
+}

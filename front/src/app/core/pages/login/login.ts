@@ -9,7 +9,6 @@ import {
 import { Router, ActivatedRoute } from '@angular/router';
 
 import { AuthService } from '../../services/auth.service';
-import { MatIconModule } from '@angular/material/icon';
 
 @Component({
 
@@ -18,8 +17,7 @@ import { MatIconModule } from '@angular/material/icon';
   standalone: true,
 
   imports: [
-    ReactiveFormsModule,
-    MatIconModule
+    ReactiveFormsModule
   ],
 
   templateUrl: './login.html',
@@ -39,7 +37,6 @@ export class Login {
   private route = inject(ActivatedRoute);
 
   cargando = false;
-  mostrarPassword = false;
 
   mensajeError = '';
 

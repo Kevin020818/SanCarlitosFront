@@ -1,4 +1,3 @@
-
 /* ESTRUCTURA GENERAL */
 * {
   box-sizing: border-box;
@@ -29,38 +28,73 @@
   min-width: 75px;
 }
 
-/* LOGOTIPO */
+
+/* LOGOTIPO SAN CARLITOS */
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   padding: 22px 18px;
-  min-height: 85px;
+  min-height: 90px;
   white-space: nowrap;
 }
 
 .logo-icon {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  border-radius: 10px;
-  background: #2563eb;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 25px;
   font-weight: bold;
+  color: white;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+
+/* IMAGEN DEL LOGOTIPO */
+
+.logo-icon {
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  flex: 0 0 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.logo-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .logo-text h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #ffffff;
 }
 
 .logo-text small {
-  color: #cbd5e1;
+  display: block;
+  margin-top: 4px;
+  color: #bfdbfe;
   font-size: 12px;
+  letter-spacing: 0.4px;
 }
+
 
 .sidebar.cerrado .logo-text,
 .sidebar.cerrado .usuario-info,

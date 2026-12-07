@@ -1,179 +1,91 @@
-<div class="container">
+<div class="reportes-container">
 
-  <div class="header">
-    <div>
-      <h2>Reporte de Veterinarios</h2>
-      <p>Consulta los ingresos y consultas por veterinario</p>
+  <!-- ENCABEZADO -->
+  <section class="banner-principal">
+    <div class="banner-texto">
+      <span class="etiqueta">SISTEMA VETERINARIO</span>
+      <h1>Reportes de San Carlitos</h1>
+      <p>
+        Consulta y analiza la información de tu veterinaria
+        de forma rápida y sencilla.
+      </p>
+      <span class="frase">
+        🐾 Mejores decisiones para el cuidado de tus mascotas
+      </span>
     </div>
-    <mat-icon class="header-icon">assessment</mat-icon>
-  </div>
+    <div class="banner-imagen"></div>
+  </section>
 
-  <!-- FILTROS -->
-  <mat-card class="filter-card">
+  <!-- TÍTULO -->
+  <section class="titulo-reportes">
+    <h2>📊 Selecciona un reporte</h2>
+    <p>Elige el reporte que deseas consultar</p>
+  </section>
 
-    <mat-card-content>
+  <!-- TARJETAS -->
+  <section class="reportes-grid">
 
-      <div class="filter-container">
+    <!-- INGRESOS -->
+    <a routerLink="/reportes/ingresos-veterinarios"
+       class="reporte-card ingresos">
 
-        <mat-form-field appearance="outline">
-          <mat-label>Fecha inicio</mat-label>
-          <input
-            matInput
-            type="date"
-            [(ngModel)]="fechaInicio">
-          <mat-icon matSuffix>calendar_today</mat-icon>
-        </mat-form-field>
-
-        <mat-form-field appearance="outline">
-          <mat-label>Fecha fin</mat-label>
-          <input
-            matInput
-            type="date"
-            [(ngModel)]="fechaFin">
-          <mat-icon matSuffix>calendar_today</mat-icon>
-        </mat-form-field>
-
-        <button
-          mat-raised-button
-          color="primary"
-          class="btn-filter"
-          (click)="filtrarReporte()"
-          [disabled]="cargando || !fechaInicio || !fechaFin || fechaInicio > fechaFin">
-
-          <mat-icon>search</mat-icon>
-          {{ cargando ? 'Consultando...' : 'Filtrar' }}
-
-        </button>
-
+      <div class="reporte-imagen">
+        <img src="/reporte-ingresos.png"
+             alt="Ingresos por veterinario">
       </div>
 
-    </mat-card-content>
+      <div class="reporte-contenido">
+        <h2>Ingresos por veterinario</h2>
 
-  </mat-card>
+        <p>
+          Consulta los ingresos generados por cada
+          veterinario, con gráficos y estadísticas.
+        </p>
 
-  <!-- TARJETAS DE RESUMEN -->
-  <div class="summary-container" *ngIf="consultado">
+        <span class="etiqueta-reporte">RF-04</span>
 
-    <mat-card class="summary-card">
-      <mat-card-content>
-        <div class="summary-icon blue">
-          <mat-icon>medical_services</mat-icon>
+        <div class="btn-reporte">
+          <span class="material-icons">bar_chart</span>
+          Ver Reporte
+          <span class="material-icons flecha">arrow_forward</span>
         </div>
-        <div>
-          <p>Total consultas</p>
-          <h2>{{ totalConsultas }}</h2>
-        </div>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="summary-card">
-      <mat-card-content>
-        <div class="summary-icon green">
-          <mat-icon>payments</mat-icon>
-        </div>
-        <div>
-          <p>Ingresos totales</p>
-          <h2>{{ totalIngresos | number:'1.2-2' }} Bs</h2>
-        </div>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card class="summary-card">
-      <mat-card-content>
-        <div class="summary-icon orange">
-          <mat-icon>vaccines</mat-icon>
-        </div>
-        <div>
-          <p>Ingresos tratamientos</p>
-          <h2>{{ totalTratamientos | number:'1.2-2' }} Bs</h2>
-        </div>
-      </mat-card-content>
-    </mat-card>
-
-  </div>
-
-  <!-- TABLA -->
-  <mat-card class="table-card">
-
-    <mat-card-header>
-      <mat-card-title>Detalle por veterinario</mat-card-title>
-    </mat-card-header>
-
-    <mat-card-content>
-
-      <div class="table-responsive">
-
-        <table mat-table [dataSource]="reportes" class="mat-elevation-z0">
-
-          <!-- VETERINARIO -->
-          <ng-container matColumnDef="veterinarioNombre">
-            <th mat-header-cell *matHeaderCellDef> Veterinario </th>
-            <td mat-cell *matCellDef="let row">
-              <strong>{{ row.veterinarioNombre }}</strong>
-            </td>
-          </ng-container>
-
-          <!-- CONSULTAS -->
-          <ng-container matColumnDef="cantidadConsultas">
-            <th mat-header-cell *matHeaderCellDef> Consultas </th>
-            <td mat-cell *matCellDef="let row">
-              {{ row.cantidadConsultas }}
-            </td>
-          </ng-container>
-
-          <!-- INGRESOS CONSULTAS -->
-          <ng-container matColumnDef="ingresosConsultas">
-            <th mat-header-cell *matHeaderCellDef> Ingresos consultas </th>
-            <td mat-cell *matCellDef="let row">
-              {{ row.ingresosConsultas | number:'1.2-2' }} Bs
-            </td>
-          </ng-container>
-
-          <!-- INGRESOS TRATAMIENTOS -->
-          <ng-container matColumnDef="ingresosTratamientos">
-            <th mat-header-cell *matHeaderCellDef> Ingresos tratamientos </th>
-            <td mat-cell *matCellDef="let row">
-              {{ row.ingresosTratamientos | number:'1.2-2' }} Bs
-            </td>
-          </ng-container>
-
-          <!-- TOTAL -->
-          <ng-container matColumnDef="ingresosTotal">
-            <th mat-header-cell *matHeaderCellDef> Total ingresos </th>
-            <td mat-cell *matCellDef="let row">
-              <strong class="total">
-                {{ row.ingresosTotal | number:'1.2-2' }} Bs
-              </strong>
-            </td>
-          </ng-container>
-
-          <!-- PROMEDIO -->
-          <ng-container matColumnDef="promedioConsulta">
-            <th mat-header-cell *matHeaderCellDef> Promedio consulta </th>
-            <td mat-cell *matCellDef="let row">
-              {{ row.promedioConsulta | number:'1.2-2' }} Bs
-            </td>
-          </ng-container>
-
-          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-
-          <tr mat-row *matRowDef="let row; columns: displayedColumns">
-          </tr>
-
-          <tr class="mat-row" *matNoDataRow>
-            <td class="mat-cell empty-message" colspan="6">
-              {{ cargando ? 'Cargando información...' :
-                consultado ? 'No se encontraron resultados' :
-                'Selecciona un rango de fechas para generar el reporte' }}
-            </td>
-          </tr>
-
-        </table>
-
       </div>
 
-    </mat-card-content>
+    </a>
 
-  </mat-card>
+    <!-- AGENDA DIARIA -->
+    <a routerLink="/reportes/agenda"
+       class="reporte-card agenda">
+
+      <div class="reporte-imagen">
+        <img src="/reporte-agenda.png"
+             alt="Agenda diaria">
+      </div>
+
+      <div class="reporte-contenido">
+        <h2>Agenda diaria</h2>
+
+        <p>
+          Consulta las atenciones programadas
+          y la agenda del día.
+        </p>
+
+        <span class="etiqueta-reporte">RF-12</span>
+
+        <div class="btn-reporte">
+          <span class="material-icons">event_note</span>
+          Ver Reporte
+          <span class="material-icons flecha">arrow_forward</span>
+        </div>
+      </div>
+
+    </a>
+
+  </section>
+
+  <!-- PIE -->
+  <footer class="reportes-footer">
+    🐾 San Carlitos | Sistema de Gestión Veterinaria
+  </footer>
 
 </div>

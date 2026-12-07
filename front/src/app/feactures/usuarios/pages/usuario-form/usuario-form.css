@@ -133,25 +133,3 @@ mat-dialog-actions button[mat-flat-button]:hover {
     padding: 14px 16px 18px !important;
   }
 }
-
-
-/* =========================================
-   OJITO MOSTRAR / OCULTAR CONTRASEÑA
-========================================= */
-
-mat-form-field button[mat-icon-button][matSuffix] {
-  color: #64748b;
-  transition: all 0.2s ease;
-}
-
-mat-form-field button[mat-icon-button][matSuffix]:hover {
-  color: #0877c9;
-  background: #e8f3ff;
-}
-
-mat-form-field button[mat-icon-button][matSuffix] mat-icon {
-  font-size: 22px;
-  width: 22px;
-  height: 22px;
-}
-

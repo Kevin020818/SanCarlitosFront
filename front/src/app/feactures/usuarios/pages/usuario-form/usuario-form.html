@@ -5,51 +5,16 @@
 
   <form [formGroup]="formulario">
 
-    <!-- NOMBRE DE USUARIO -->
     <mat-form-field appearance="outline" class="w-100">
       <mat-label>Nombre de usuario</mat-label>
       <input matInput formControlName="nombreUsuario">
     </mat-form-field>
 
-    <!-- CORREO -->
     <mat-form-field appearance="outline" class="w-100">
       <mat-label>Correo</mat-label>
-      <input
-        matInput
-        type="email"
-        formControlName="correo"
-      >
+      <input matInput type="email" formControlName="correo">
     </mat-form-field>
 
-    <!-- CONTRASEÑA -->
-    @if (!usuario) {
-      <mat-form-field appearance="outline" class="w-100">
-
-        <mat-label>Contraseña</mat-label>
-
-        <input
-          matInput
-          [type]="mostrarPassword ? 'text' : 'password'"
-          formControlName="password"
-        >
-
-        <button
-          type="button"
-          mat-icon-button
-          matSuffix
-          (click)="mostrarPassword = !mostrarPassword"
-          [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
-          [attr.aria-pressed]="mostrarPassword"
-        >
-          <mat-icon>
-            {{ mostrarPassword ? 'visibility_off' : 'visibility' }}
-          </mat-icon>
-        </button>
-
-      </mat-form-field>
-    }
-
-    <!-- ROL -->
     <mat-form-field appearance="outline" class="w-100">
       <mat-label>Rol</mat-label>
 
@@ -60,11 +25,17 @@
 
     </mat-form-field>
 
+    @if (!usuario) {
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Contraseña</mat-label>
+        <input matInput type="password" formControlName="password">
+      </mat-form-field>
+    }
+
   </form>
 
 </mat-dialog-content>
 
-<!-- ACCIONES -->
 <mat-dialog-actions align="end">
 
   <button mat-button (click)="cancelar()">

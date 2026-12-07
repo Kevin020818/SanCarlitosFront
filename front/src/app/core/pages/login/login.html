@@ -24,31 +24,31 @@
     <!-- LADO DERECHO: FORMULARIO -->
     <div class="login-content">
 
-      <!-- ENCABEZADO -->
-      <div class="login-header">
+      
+<div class="login-header">
 
-        <div class="brand-logo">
-          <img
-            src="/logo-san-carlitos.png"
-            alt="Símbolo veterinario San Carlitos"
-          >
-        </div>
+  <div class="brand-logo">
+    <img
+      src="/logo-san-carlitos.png"
+      alt="Símbolo veterinario San Carlitos"
+    >
+  </div>
 
-        <h1>San Carlitos</h1>
+  <h1>San Carlitos</h1>
 
-        <div class="brand-subtitle">
-          <span></span>
-          <p>Sistema Veterinario</p>
-          <span></span>
-        </div>
+  <div class="brand-subtitle">
+    <span></span>
+    <p>Sistema Veterinario</p>
+    <span></span>
+  </div>
 
-        <p class="welcome">
-          Iniciar sesión en el sistema
-        </p>
+  <p class="welcome">
+    Iniciar sesión en el sistema
+  </p>
 
-      </div>
+</div>
 
-      <!-- FORMULARIO -->
+
       <form
         [formGroup]="formulario"
         (ngSubmit)="iniciarSesion()"
@@ -60,7 +60,7 @@
           <label for="nombreUsuario">
             <img
               src="/usuario.png"
-              alt=""
+              alt="Usuario"
               class="field-icon"
             >
             Nombre de usuario
@@ -91,36 +91,19 @@
           <label for="password">
             <img
               src="/candado.png"
-              alt=""
+              alt="Contraseña"
               class="field-icon"
             >
             Contraseña
           </label>
 
-          <div class="password-container">
-
-            <input
-              id="password"
-              [type]="mostrarPassword ? 'text' : 'password'"
-              formControlName="password"
-              placeholder="Ingrese su contraseña"
-              autocomplete="current-password"
-            >
-
-            <!-- BOTÓN MOSTRAR / OCULTAR -->
-            <button
-              type="button"
-              class="btn-ojo"
-              (click)="mostrarPassword = !mostrarPassword"
-              [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
-              [attr.aria-pressed]="mostrarPassword"
-            >
-              <mat-icon>
-                {{ mostrarPassword ? 'visibility_off' : 'visibility' }}
-              </mat-icon>
-            </button>
-
-          </div>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Ingrese su contraseña"
+            autocomplete="current-password"
+          >
 
           @if (
             formulario.controls.password.touched &&
@@ -140,10 +123,9 @@
           </div>
         }
 
-        <!-- BOTÓN INICIAR SESIÓN -->
+        <!-- BOTÓN -->
         <button
           type="submit"
-          class="login-button"
           [disabled]="cargando"
         >
 
@@ -158,7 +140,6 @@
 
       </form>
 
-      <!-- PIE DEL LOGIN -->
       <div class="login-footer">
         <span>🐾</span>
         <p>Bienvenido a San Carlitos</p>

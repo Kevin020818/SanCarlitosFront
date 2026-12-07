@@ -1,0 +1,294 @@
+<div class="agenda-container">
+
+  <!-- ENCABEZADO -->
+  <header class="agenda-header">
+
+    <div class="header-icono">
+      <span class="material-icons">calendar_month</span>
+    </div>
+
+    <div class="header-texto">
+      <span>SISTEMA VETERINARIO</span>
+      <h1>Agenda diaria</h1>
+      <p>Consulta las atenciones programadas por veterinario.</p>
+    </div>
+
+  </header>
+
+
+  <!-- FECHA Y RESUMEN -->
+  <section class="agenda-superior">
+
+    <!-- SELECTOR DE FECHA -->
+    <div class="fecha-contenedor">
+
+      <label for="fecha">Seleccionar fecha</label>
+
+      <div class="fecha-input">
+        <span class="material-icons">calendar_today</span>
+
+        <input
+          type="date"
+          id="fecha"
+          [(ngModel)]="fecha"
+          (ngModelChange)="obtenerAgenda()">
+      </div>
+
+    </div>
+
+
+    <!-- TARJETAS DE RESUMEN -->
+    <section class="resumen" *ngIf="agenda && !cargando">
+
+      <!-- VETERINARIOS -->
+      <article class="resumen-card">
+
+        <div class="resumen-icono azul">
+          <span class="material-icons">pets</span>
+        </div>
+
+        <div class="resumen-info">
+          <span>Veterinarios del día</span>
+          <h2>{{ agenda.cantidadVeterinarios }}</h2>
+        </div>
+
+      </article>
+
+
+      <!-- CONSULTAS -->
+      <article class="resumen-card">
+
+        <div class="resumen-icono azul">
+          <span class="material-icons">medical_services</span>
+        </div>
+
+        <div class="resumen-info">
+          <span>Total de consultas</span>
+          <h2>{{ agenda.totalConsultas }}</h2>
+        </div>
+
+      </article>
+
+
+      <!-- IMPORTE -->
+      <article class="resumen-card">
+
+        <div class="resumen-icono verde">
+          <span class="material-icons">payments</span>
+        </div>
+
+        <div class="resumen-info">
+          <span>Importe total</span>
+          <h2>
+            Bs. {{ agenda.importeTotalConsultas | number:'1.2-2' }}
+          </h2>
+        </div>
+
+      </article>
+
+    </section>
+
+  </section>
+
+
+  <!-- MENSAJE DE ERROR -->
+  <div class="mensaje-error" *ngIf="mensajeError">
+    <span class="material-icons">error_outline</span>
+    {{ mensajeError }}
+  </div>
+
+
+  <!-- CARGANDO -->
+  <div class="cargando" *ngIf="cargando">
+
+    <span class="material-icons">sync</span>
+    Consultando agenda...
+
+  </div>
+
+
+  <!-- RESULTADOS -->
+  <ng-container *ngIf="agenda && !cargando">
+
+    <!-- VETERINARIOS DEL DÍA -->
+    <section class="veterinarios-grid">
+
+      <article
+        class="veterinario-card"
+        *ngFor="let veterinario of agenda.veterinarios">
+
+        <!-- INFORMACIÓN DEL VETERINARIO -->
+        <div class="veterinario-perfil">
+
+          <div class="perfil-imagen">
+
+            <span class="material-icons">person</span>
+
+            <div class="perfil-check">
+              <span class="material-icons">check</span>
+            </div>
+
+          </div>
+
+
+          <div class="perfil-datos">
+
+            <h2>{{ veterinario.veterinario }}</h2>
+
+            <p>
+              <span class="material-icons">medical_services</span>
+              {{ veterinario.especialidad }}
+            </p>
+
+          </div>
+
+
+          <div class="perfil-cantidad">
+
+            {{ veterinario.cantidadConsultas }}
+            {{ veterinario.cantidadConsultas === 1 ? 'consulta' : 'consultas' }}
+
+          </div>
+
+        </div>
+
+
+        <!-- CONSULTAS DEL VETERINARIO -->
+        <div class="consultas-contenedor">
+
+          <!-- ENCABEZADOS -->
+          <div class="consultas-titulos"
+               *ngIf="veterinario.atenciones.length > 0">
+
+            <span>Hora</span>
+            <span>Mascota</span>
+            <span>Propietario</span>
+            <span>Motivo</span>
+            <span>Estado</span>
+
+          </div>
+
+
+          <!-- LISTA DE ATENCIONES -->
+          <div
+            class="consulta-fila"
+            *ngFor="let atencion of veterinario.atenciones">
+
+            <!-- HORA -->
+            <div class="consulta-hora">
+
+              <span class="material-icons">schedule</span>
+              <strong>{{ atencion.hora }}</strong>
+
+            </div>
+
+
+            <!-- MASCOTA -->
+            <div class="consulta-paciente">
+
+              <span class="material-icons">pets</span>
+
+              <div>
+                <strong>{{ atencion.mascota }}</strong>
+                <small>{{ atencion.especie }}</small>
+              </div>
+
+            </div>
+
+
+            <!-- PROPIETARIO -->
+            <div class="consulta-propietario">
+
+              <span class="material-icons">person</span>
+
+              <div>
+                <strong>{{ atencion.propietario }}</strong>
+                <small>{{ atencion.celularPropietario }}</small>
+              </div>
+
+            </div>
+
+
+            <!-- MOTIVO -->
+            <div class="consulta-motivo">
+
+              <span class="material-icons">medical_services</span>
+
+              <span>{{ atencion.motivo }}</span>
+
+            </div>
+
+
+            <!-- ESTADO -->
+            <div class="consulta-estado">
+
+              <span class="estado-confirmado">
+                <span class="material-icons">check_circle</span>
+                Confirmada
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- SIN ATENCIONES -->
+          <div
+            class="sin-atenciones"
+            *ngIf="veterinario.atenciones.length === 0">
+
+            <span class="material-icons">event_available</span>
+
+            <p>No hay consultas programadas para este veterinario.</p>
+
+          </div>
+
+        </div>
+
+
+        <!-- PIE DEL VETERINARIO -->
+        <div class="veterinario-footer">
+
+          <span>
+            <span class="material-icons">receipt_long</span>
+            {{ veterinario.cantidadConsultas }} consultas programadas
+          </span>
+
+          <strong>
+            Bs. {{ veterinario.importeTotal | number:'1.2-2' }}
+          </strong>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- SIN VETERINARIOS -->
+    <div
+      class="agenda-vacia"
+      *ngIf="agenda.veterinarios.length === 0">
+
+      <span class="material-icons">event_busy</span>
+
+      <h2>No hay veterinarios disponibles</h2>
+
+      <p>No existen veterinarios con consultas programadas para esta fecha.</p>
+
+    </div>
+
+  </ng-container>
+
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="agenda-footer">
+
+    <span>Cuidamos a quienes más amas</span>
+
+    <span class="material-icons">favorite_border</span>
+    <span class="material-icons huella-footer">pets</span>
+
+  </footer>
+
+</div>

@@ -1,4 +1,3 @@
-
 import { inject } from '@angular/core';
 
 import {
@@ -14,14 +13,12 @@ export const authGuard: CanActivateFn = (route, state) => {
 
   const router = inject(Router);
 
-  // Verificar si el usuario inició sesión
   if (authService.estaAutenticado()) {
 
     return true;
 
   }
 
-  // Si no está autenticado, enviar al login
   return router.createUrlTree(
     ['/login'],
     {

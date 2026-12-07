@@ -1,0 +1,409 @@
+<div class="reporte-container">
+
+  <!-- ENCABEZADO -->
+  <header class="reporte-header">
+    <div class="titulo">
+      <div class="icono-titulo">
+        <span class="material-icons">analytics</span>
+      </div>
+      <div>
+        <h1>Ingresos por veterinario</h1>
+        <p>Panel de análisis financiero de San Carlitos</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTROS -->
+  <section class="filtros">
+
+<div class="campo">
+  <label>Fecha inicial</label>
+
+  <input
+    type="date"
+    [(ngModel)]="inicio"
+    (change)="probarFecha('inicio')">
+</div>
+
+<div class="campo">
+  <label>Fecha final</label>
+
+  <input
+    type="date"
+    [(ngModel)]="fin"
+    (change)="probarFecha('fin')">
+</div>
+
+</section>
+
+  <!-- ERROR -->
+  <div class="mensaje-error" *ngIf="mensajeError">
+    {{ mensajeError }}
+  </div>
+
+  <!-- CARGANDO -->
+  <div class="cargando" *ngIf="cargando">
+    Cargando información financiera...
+  </div>
+
+  <!-- REPORTE -->
+  <ng-container *ngIf="reporte && !cargando">
+
+    <!-- TARJETAS DE RESUMEN -->
+    <section class="resumen-grid">
+
+      <!-- INGRESOS TOTALES -->
+      <article class="resumen-card azul">
+        <img src="/ingresos-totales.png" alt="Ingresos totales">
+
+        <div class="card-info">
+          <span>Ingresos totales</span>
+          <h2>
+            Bs. {{ reporte.resumenGeneral.ingresoTotal | number:'1.2-2' }}
+          </h2>
+          <small>Ingresos generados</small>
+        </div>
+      </article>
+
+      <!-- INGRESOS CONSULTAS -->
+      <article class="resumen-card verde">
+        <img src="/ingresos-consultas.png" alt="Ingresos por consultas">
+
+        <div class="card-info">
+          <span>Ingresos por consultas</span>
+          <h2>
+            Bs. {{ reporte.resumenGeneral.ingresosConsultas | number:'1.2-2' }}
+          </h2>
+          <small>Servicios de consulta</small>
+        </div>
+      </article>
+
+      <!-- INGRESOS TRATAMIENTOS -->
+      <article class="resumen-card morado">
+        <img src="/ingresos-tratamientos.png" alt="Ingresos por tratamientos">
+
+        <div class="card-info">
+          <span>Ingresos por tratamientos</span>
+          <h2>
+            Bs. {{ reporte.resumenGeneral.ingresosTratamientos | number:'1.2-2' }}
+          </h2>
+          <small>Tratamientos realizados</small>
+        </div>
+      </article>
+
+      <!-- CONSULTAS REALIZADAS -->
+      <article class="resumen-card turquesa">
+        <img src="/consultas-realizadas.png" alt="Consultas realizadas">
+
+        <div class="card-info">
+          <span>Consultas realizadas</span>
+          <h2>
+            {{ reporte.resumenGeneral.cantidadConsultas }}
+          </h2>
+          <small>Total de atenciones</small>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- GRÁFICOS FINANCIEROS -->
+    <section class="graficos-grid">
+
+      <!-- GRÁFICO DE BARRAS -->
+      <article class="grafico-card">
+
+        <div class="grafico-header">
+          <h2>
+            <span class="material-icons">bar_chart</span>
+            Ingresos por veterinario
+          </h2>
+          <p>Comparación de ingresos generados</p>
+        </div>
+
+        <div
+          class="grafico-barras"
+          *ngIf="reporte.veterinarios.length > 0">
+
+          <div
+            class="barra-item"
+            *ngFor="let veterinario of reporte.veterinarios; let i = index">
+
+            <span class="barra-valor">
+              Bs. {{ veterinario.ingresoTotal | number:'1.0-0' }}
+            </span>
+
+            <div class="barra-contenedor">
+              <div
+                class="barra"
+                [style.height.%]="alturaBarra(veterinario.ingresoTotal)"
+                [style.background]="colorVeterinario(i)">
+              </div>
+            </div>
+
+            <span class="barra-nombre">
+              {{ veterinario.veterinarioNombre }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <div
+          class="grafico-vacio"
+          *ngIf="reporte.veterinarios.length === 0">
+          No hay ingresos para mostrar.
+        </div>
+
+      </article>
+
+      <!-- GRÁFICO CIRCULAR -->
+      <article class="grafico-card">
+
+        <div class="grafico-header">
+          <h2>
+            <span class="material-icons">pie_chart</span>
+            Distribución de ingresos
+          </h2>
+          <p>Participación por veterinario</p>
+        </div>
+
+        <div
+          class="grafico-circular-contenido"
+          *ngIf="reporte.veterinarios.length > 0">
+
+          <!-- CÍRCULO -->
+          <div
+            class="grafico-circular"
+            [style.background]="gradienteDistribucion">
+
+            <div class="grafico-centro">
+              <strong>100%</strong>
+              <span>
+                Bs. {{ reporte.resumenGeneral.ingresoTotal | number:'1.2-2' }}
+              </span>
+            </div>
+
+          </div>
+
+          <!-- LEYENDA -->
+          <div class="grafico-leyenda">
+
+            <div
+              class="leyenda-item"
+              *ngFor="let veterinario of reporte.veterinarios; let i = index">
+
+              <span
+                class="leyenda-color"
+                [style.background]="colorVeterinario(i)">
+              </span>
+
+              <span class="leyenda-nombre">
+                {{ veterinario.veterinarioNombre }}
+              </span>
+
+              <strong>
+                {{ porcentajeVeterinario(veterinario.ingresoTotal) | number:'1.1-1' }}%
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div
+          class="grafico-vacio"
+          *ngIf="reporte.veterinarios.length === 0">
+          No hay ingresos para distribuir.
+        </div>
+
+      </article>
+
+    </section>
+
+    <!-- DETALLE POR VETERINARIO -->
+    <section class="detalle-veterinarios">
+
+      <!-- ENCABEZADO -->
+      <div class="detalle-header">
+
+        <div class="detalle-titulo">
+          <span class="material-icons">groups</span>
+
+          <div>
+            <h2>Detalle por veterinario</h2>
+            <p>Selecciona un veterinario para consultar sus ingresos</p>
+          </div>
+        </div>
+
+        <!-- SELECTOR -->
+        <div
+          class="selector-veterinario"
+          *ngIf="reporte.veterinarios.length > 0">
+
+          <span class="material-icons">search</span>
+
+          <select
+            [ngModel]="veterinarioSeleccionadoIndex"
+            (ngModelChange)="seleccionarVeterinario($event)">
+
+            <option
+              *ngFor="let veterinario of reporte.veterinarios; let i = index"
+              [ngValue]="i">
+
+              {{ veterinario.veterinarioNombre }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- CONTENIDO DEL VETERINARIO -->
+      <div
+        class="detalle-contenido"
+        *ngIf="veterinarioSeleccionado as veterinario">
+
+        <!-- FOTO Y DATOS PRINCIPALES -->
+        <div class="perfil-veterinario">
+
+          <div class="perfil-foto">
+
+            <!-- FOTO PERSONALIZADA -->
+            <img
+              *ngIf="fotosVeterinarios[veterinarioSeleccionadoIndex]; else fotoPredeterminada"
+              [src]="fotosVeterinarios[veterinarioSeleccionadoIndex]"
+              [alt]="veterinario.veterinarioNombre">
+
+            <!-- FOTO POR DEFECTO -->
+            <ng-template #fotoPredeterminada>
+              <div class="foto-placeholder">
+                <span class="material-icons">person</span>
+              </div>
+            </ng-template>
+
+            <!-- BOTÓN EDITAR FOTO -->
+            <label
+              class="btn-editar-foto"
+              title="Cambiar fotografía">
+
+              <span class="material-icons">edit</span>
+
+              <input
+                type="file"
+                accept="image/*"
+                (change)="cambiarFoto($event, veterinarioSeleccionadoIndex)">
+            </label>
+
+          </div>
+
+          <div class="perfil-datos">
+
+            <h2>{{ veterinario.veterinarioNombre }}</h2>
+
+            <span class="perfil-rol">
+              <span class="material-icons">medical_services</span>
+              Veterinario
+            </span>
+
+            <div class="perfil-total">
+              <strong>
+                Bs. {{ veterinario.ingresoTotal | number:'1.2-2' }}
+              </strong>
+
+              <span>Ingresos totales</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- INFORMACIÓN FINANCIERA -->
+        <div class="estadisticas-veterinario">
+
+          <!-- CONSULTAS -->
+          <article class="estadistica-card">
+
+            <div class="estadistica-icono azul">
+              <span class="material-icons">medical_services</span>
+            </div>
+
+            <div>
+              <span>Consultas realizadas</span>
+              <h3>{{ veterinario.cantidadConsultas }}</h3>
+            </div>
+
+          </article>
+
+          <!-- INGRESOS POR TRATAMIENTOS -->
+          <article class="estadistica-card">
+
+            <div class="estadistica-icono morado">
+              <span class="material-icons">vaccines</span>
+            </div>
+
+            <div>
+              <span>Ingresos por tratamientos</span>
+              <h3>
+                Bs. {{ veterinario.ingresosTratamientos | number:'1.2-2' }}
+              </h3>
+            </div>
+
+          </article>
+
+          <!-- INGRESOS POR CONSULTAS -->
+          <article class="estadistica-card">
+
+            <div class="estadistica-icono verde">
+              <span class="material-icons">payments</span>
+            </div>
+
+            <div>
+              <span>Ingresos por consultas</span>
+              <h3>
+                Bs. {{ veterinario.ingresosConsultas | number:'1.2-2' }}
+              </h3>
+            </div>
+
+          </article>
+
+          <!-- PROMEDIO -->
+          <article class="estadistica-card">
+
+            <div class="estadistica-icono naranja">
+              <span class="material-icons">star</span>
+            </div>
+
+            <div>
+              <span>Promedio por consulta</span>
+              <h3>
+                Bs. {{ veterinario.promedioPorConsulta | number:'1.2-2' }}
+              </h3>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+      <!-- SIN VETERINARIOS -->
+      <div
+        class="detalle-vacio"
+        *ngIf="reporte.veterinarios.length === 0">
+
+        <span class="material-icons">person_search</span>
+
+        <h3>No hay veterinarios disponibles</h3>
+
+        <p>No existen ingresos para mostrar en el período seleccionado.</p>
+
+      </div>
+
+    </section>
+
+  </ng-container>
+
+</div>

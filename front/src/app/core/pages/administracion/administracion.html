@@ -1,1 +1,235 @@
-<p>administracion works!</p>
+<div class="admin-container">
+
+  <main class="contenido">
+
+    <div class="dashboard">
+
+      <section class="bienvenida">
+
+        <div class="bienvenida-icono">
+          <span class="material-icons">admin_panel_settings</span>
+        </div>
+
+        <div class="bienvenida-texto">
+          <span>SISTEMA VETERINARIO</span>
+          <h1>Panel de administración</h1>
+          <p>
+            ¡Bienvenido, {{ authService.usuario()?.nombreUsuario }}!
+            Gestiona y controla tu sistema veterinario.
+          </p>
+        </div>
+
+        <div class="bienvenida-huella">
+          <span class="material-icons">pets</span>
+        </div>
+
+      </section>
+
+      <section class="estadisticas">
+
+        <article class="estadistica-card mascotas">
+          <div class="estadistica-icono">
+            <span class="material-icons">pets</span>
+          </div>
+          <div>
+            <span>Total de mascotas</span>
+            <h2>{{ totalMascotas }}</h2>
+            <small>Registradas en el sistema</small>
+          </div>
+        </article>
+
+        <article class="estadistica-card propietarios">
+          <div class="estadistica-icono">
+            <span class="material-icons">groups</span>
+          </div>
+          <div>
+            <span>Propietarios registrados</span>
+            <h2>{{ totalPropietarios }}</h2>
+            <small>Propietarios del sistema</small>
+          </div>
+        </article>
+
+        <article class="estadistica-card veterinarios">
+          <div class="estadistica-icono">
+            <span class="material-icons">medical_services</span>
+          </div>
+          <div>
+            <span>Veterinarios activos</span>
+            <h2>{{ totalVeterinarios }}</h2>
+            <small>Personal veterinario</small>
+          </div>
+        </article>
+
+        <article class="estadistica-card consultas">
+          <div class="estadistica-icono">
+            <span class="material-icons">calendar_month</span>
+          </div>
+          <div>
+            <span>Consultas del mes</span>
+            <h2>{{ consultasMes }}</h2>
+            <small>Atenciones registradas</small>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="panel-grid">
+
+        <article class="panel-card actividad">
+
+          <div class="panel-titulo">
+            <div class="titulo-icono">
+              <span class="material-icons">bar_chart</span>
+            </div>
+            <div>
+              <h2>Actividad del sistema</h2>
+              <p>Resumen de actividad y consultas</p>
+            </div>
+          </div>
+
+          <div class="grafico-vacio">
+            <div class="grafico-icono">
+              <span class="material-icons">insert_chart_outlined</span>
+            </div>
+
+            <h3>Estadísticas generales</h3>
+
+            <p>
+              Aquí se visualizará el comportamiento
+              de las consultas del sistema.
+            </p>
+          </div>
+
+        </article>
+
+        <article class="panel-card accesos">
+
+          <div class="panel-titulo">
+            <div class="titulo-icono">
+              <span class="material-icons">bolt</span>
+            </div>
+            <div>
+              <h2>Accesos rápidos</h2>
+              <p>Funciones principales del sistema</p>
+            </div>
+          </div>
+
+          <div class="accesos-grid">
+
+          <!-- AGENDA -->
+          <div class="acceso-item" routerLink="/reportes/agenda">
+            <span class="material-icons">event_note</span>
+            <div>
+              <strong>Gestionar agenda</strong>
+              <small>Consultas y citas</small>
+            </div>
+            <span class="material-icons flecha">chevron_right</span>
+          </div>
+
+          <!-- REPORTES -->
+          <div class="acceso-item" routerLink="/reportes">
+            <span class="material-icons">description</span>
+            <div>
+              <strong>Ver reportes</strong>
+              <small>Análisis y estadísticas</small>
+            </div>
+            <span class="material-icons flecha">chevron_right</span>
+          </div>
+
+          <!-- USUARIOS -->
+          <div class="acceso-item" routerLink="/usuarios">
+            <span class="material-icons">manage_accounts</span>
+            <div>
+              <strong>Administrar usuarios</strong>
+              <small>Roles y permisos</small>
+            </div>
+            <span class="material-icons flecha">chevron_right</span>
+          </div>
+
+          <!-- CONFIGURACIÓN -->
+          <div class="acceso-item">
+            <span class="material-icons">settings</span>
+            <div>
+              <strong>Configuración</strong>
+              <small>Ajustes del sistema</small>
+            </div>
+            <span class="material-icons flecha">chevron_right</span>
+          </div>
+
+        </div>
+
+        </article>
+
+        <article class="panel-card actividad-reciente">
+
+          <div class="panel-titulo">
+            <div class="titulo-icono">
+              <span class="material-icons">history</span>
+            </div>
+            <div>
+              <h2>Actividad reciente</h2>
+              <p>Últimas operaciones del sistema</p>
+            </div>
+          </div>
+
+          <div class="actividad-placeholder">
+            <span class="material-icons">inbox</span>
+            <p>La actividad reciente aparecerá aquí.</p>
+          </div>
+
+        </article>
+
+        <article class="panel-card informacion">
+
+          <div class="panel-titulo">
+            <div class="titulo-icono">
+              <span class="material-icons">info</span>
+            </div>
+            <div>
+              <h2>Información del sistema</h2>
+              <p>Estado general de San Carlitos</p>
+            </div>
+          </div>
+
+          <div class="informacion-lista">
+
+            <div class="informacion-fila">
+              <span>Nombre del sistema</span>
+              <strong>San Carlitos</strong>
+            </div>
+
+            <div class="informacion-fila">
+              <span>Tipo de acceso</span>
+              <strong>Administrador</strong>
+            </div>
+
+            <div class="informacion-fila">
+              <span>Estado del panel</span>
+              <strong class="estado">
+                <i></i> Disponible
+              </strong>
+            </div>
+
+          </div>
+
+          <div class="marca-sistema">
+            <span class="material-icons">pets</span>
+            <strong>San Carlitos</strong>
+            <small>Centro Veterinario</small>
+          </div>
+
+        </article>
+
+      </section>
+
+      <footer class="dashboard-footer">
+        <span>Cuidamos a quienes más amas</span>
+        <span class="material-icons">favorite</span>
+        <span class="material-icons huella">pets</span>
+      </footer>
+
+    </div>
+
+  </main>
+
+</div>

@@ -1,13 +1,15 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../environments/environmen';
 import { Observable } from 'rxjs';
 import { Veterinario } from '../models/veterinario';
 import { VeterinarioQuery } from '../models/veterinario-query';
 import { Paginacion } from '../../../core/models/paginacion';
+  
 
-
-@Service()
+@Injectable({
+  providedIn: 'root'
+})
 export class VeterinarioServices {
 
     private http = inject(HttpClient);

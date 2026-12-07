@@ -96,7 +96,7 @@ export const routes: Routes = [
 
         loadComponent: () => import(
           './feactures/reportes/pages/reportes-list/reportes-list'
-        ).then(m => m.ReportesList),
+        ).then(m => m.ReporteComponent),
 
         canActivate: [roleGuard],
 
@@ -146,14 +146,14 @@ export const routes: Routes = [
         data: {
           roles: ['Administrador']
         }
-      }
+      },
 
        {
         path: 'administracion',
 
         loadComponent: () => import(
           './core/pages/administracion/administracion'
-        ).then(m => m.),
+        ).then(m => m.Administracion),
 
         canActivate: [roleGuard],
         data: { roles: ['Administrador'] }

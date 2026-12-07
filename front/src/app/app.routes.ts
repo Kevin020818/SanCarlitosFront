@@ -91,20 +91,6 @@ export const routes: Routes = [
         data: { roles: ['Administrador'] }
       },
 
-      {
-        path: 'reportes',
-
-        loadComponent: () => import(
-          './feactures/reportes/pages/reportes-list/reportes-list'
-        ).then(m => m.ReporteComponent),
-
-        canActivate: [roleGuard],
-
-        data: {
-          roles: ['Administrador']
-        }
-      },
-
       // NUEVA CONSULTA
       {
         path: 'consultas/nueva',
@@ -142,19 +128,26 @@ export const routes: Routes = [
           './feactures/reportes/pages/ingresos-veterinarios/ingresos-veterinarios'
         ).then(m => m.ReporteIngresos),
         canActivate: [roleGuard],
-
-        data: {
-          roles: ['Administrador']
-        }
+        data: { roles: ['Administrador'] }
       },
 
-       {
-        path: 'administracion',
-
+      // AGENDA DIARIA
+      {
+        path: 'reportes/agenda',
         loadComponent: () => import(
-          './core/pages/administracion/administracion'
-        ).then(m => m.Administracion),
+          './feactures/reportes/pages/agenda-diaria/agenda-diaria'
+        ).then(m => m.AgendaDiaria),
+        canActivate: [roleGuard],
+        data: { roles: ['Administrador'] }
+      },
 
+      // REPORTES
+      {
+        path: 'reportes',
+        pathMatch: 'full',
+        loadComponent: () => import(
+          './feactures/reportes/pages/reportes-list/reportes-list'
+        ).then(m => m.ReportesList),
         canActivate: [roleGuard],
         data: { roles: ['Administrador'] }
       }
